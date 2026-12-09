@@ -1,0 +1,91 @@
+type: VideoStateConsistencyFilter
+report_only: true
+# Coarse arm check; fine gripper/contour differences are opt-in.
+check_gripper: false
+check_small_deviations: false
+small_deviation_tolerance_px: 2
+gripper_ignore_margin_px: 2
+not_applicable_policy: keep
+camera_paths:
+- ../../cameras/abc-sim/top.yaml
+sam3:
+  model_path: /path/to/models/sam3
+  prompt: robotic arm
+  threshold: 0.125
+  device: cuda:0
+frame_stride: 5
+max_samples: 2
+min_valid_samples: 1
+min_valid_ratio: 0.8
+min_rendered_area: 100
+iou_threshold: 0.6
+median_iou_pass: 0.7
+bad_ratio_pass: 0.2
+dilation: 0
+arms:
+- name: left
+  urdf_path: ../../../datasets/robot_models/yam/yam.urdf
+  root_link: arm
+  gripper_joints: [left_finger, right_finger]
+  joints:
+  - signal: state_left_joint_position
+    dims:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    names:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+  - signal: state_left_gripper_position
+    dims:
+    - 0
+    - 0
+    names:
+    - left_finger
+    - right_finger
+    scales:
+    - 0.0495
+    - -0.0495
+    offsets:
+    - -0.00205
+    - 0.00205
+- name: right
+  urdf_path: ../../../datasets/robot_models/yam/yam.urdf
+  root_link: arm
+  gripper_joints: [left_finger, right_finger]
+  joints:
+  - signal: state_right_joint_position
+    dims:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    names:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+  - signal: state_right_gripper_position
+    dims:
+    - 0
+    - 0
+    names:
+    - left_finger
+    - right_finger
+    scales:
+    - 0.0495
+    - -0.0495
+    offsets:
+    - -0.00205
+    - 0.00205

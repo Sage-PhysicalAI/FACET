@@ -1,0 +1,4 @@
+type: EpisodeSimilarityFilter
+statistics_uri: ../../outputs/hifi_similarity_example/statistics.json
+# Fill in the similarity_sha256 printed by compute-similarity.
+statistics_sha256: ''

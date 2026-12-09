@@ -1,0 +1,20 @@
+assets:
+- name: da3/config.json
+  pipelines: &id001
+  - depth
+  target: ckpt/da3/config.json
+  url: https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE/resolve/8615eefb62f2db4f8d6ebaa59160086981672829/config.json
+  required: true
+  sha256: 09adf89474017e717bc05aa86fd3a378708ba8914b036d61874eced328069468
+  size_bytes: 3113
+- name: da3/model.safetensors
+  pipelines: *id001
+  target: ckpt/da3/model.safetensors
+  url: https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE/resolve/8615eefb62f2db4f8d6ebaa59160086981672829/model.safetensors
+  required: true
+  sha256: 8899faf998dedbc230261ab736fa57015280727399429122d44d4f9e7aac2ddd
+  size_bytes: 6759558100
+manual_assets: []
+checksum_provenance: Official Hugging Face LFS SHA256 for fixed revision 8615eefb62f2db4f8d6ebaa59160086981672829,
+  queried 2026-09-26. Original manifest revision unavailable; use this explicit deployment
+  identity.

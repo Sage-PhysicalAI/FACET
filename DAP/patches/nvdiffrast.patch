@@ -1,0 +1,18 @@
+diff --git a/nvdiffrast/torch/ops.py b/nvdiffrast/torch/ops.py
+index f366c02..d0aee22 100644
+--- a/nvdiffrast/torch/ops.py
++++ b/nvdiffrast/torch/ops.py
+@@ -122,10 +122,11 @@ def _get_plugin(gl=False):
+ 
+     # Compile and load.
+     source_paths = [os.path.join(os.path.dirname(__file__), fn) for fn in source_files]
+-    torch.utils.cpp_extension.load(name=plugin_name, sources=source_paths, extra_cflags=common_opts+cc_opts, extra_cuda_cflags=common_opts+['-lineinfo'], extra_ldflags=ldflags, with_cuda=True, verbose=False)
++    module = torch.utils.cpp_extension.load(name=plugin_name, sources=source_paths, extra_cflags=common_opts+cc_opts, extra_cuda_cflags=common_opts+['-lineinfo'], extra_ldflags=ldflags, with_cuda=True, verbose=False)
+ 
+     # Import, cache, and return the compiled module.
+-    _cached_plugin[gl] = importlib.import_module(plugin_name)
++    # PyTorch 2.10 returns the loaded extension without registering its name.
++    _cached_plugin[gl] = module
+     return _cached_plugin[gl]
+ 
+ #----------------------------------------------------------------------------

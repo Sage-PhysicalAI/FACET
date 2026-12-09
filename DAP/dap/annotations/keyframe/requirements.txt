@@ -1,0 +1,8 @@
+# Shared native inference dependencies; install requirements-flora.txt for the full model stack.
+
+# Runtime / dataset and image processing
+numpy>=1.26
+opencv-python-headless>=4.8
+pyarrow>=15
+pillow>=10
+loguru>=0.7

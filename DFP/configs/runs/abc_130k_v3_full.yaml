@@ -1,0 +1,43 @@
+# Batch template for the full ABC-130K-v3, not a directly runnable single config.
+#
+# In the referenced dataset YAML, `name` and `root_uri` are one placeholder
+# sample out of the collection's schema roots. `dfp collection process`
+# overrides both per entry (`dataset.name`, `dataset.root_uri`) and derives
+# each entry's output parent from its --output flag; the `output_root` below
+# is a schema-required placeholder that nothing reads. Running `dfp run
+# --config` directly would filter only that placeholder root, so use the
+# collection CLI for a complete collection:
+#
+#   dfp collection process --worklist WORKLIST --config configs/runs/abc_130k_v3_full.yaml --output MIRROR_ROOT
+dataset: ../datasets/abc_130k_v3_full.yaml
+output_root: outputs
+
+partition: {num_shards: 1}
+executor: {kind: serial, workers: 1}
+
+pipeline:
+  - group: trim
+    stages:
+      motionless:
+        type: MotionlessTrimFilter
+        config: ../filters/motionless.yaml
+  - group: quality
+    stages:
+      sudden_change:
+        type: SuddenChangeFilter
+        config: ../filters/sudden_change.yaml
+        overrides:
+          multiplier: 1.25
+      trend_alignment:
+        type: TrendAlignmentFilter
+        config: ../filters/trend_alignment.yaml
+        overrides:
+          eps_frac: 0.15
+          max_bad_dims: 1
+  - group: fk
+    stages:
+      fk_consistency:
+        type: FKConsistencyFilter
+        config: ../filters/fk_consistency_abc_yam.yaml
+
+min_slice_frames: 1

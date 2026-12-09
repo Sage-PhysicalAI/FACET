@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" role="img" aria-labelledby="title desc">
+  <title id="title">DFP serial pipeline groups</title>
+  <desc id="desc">LeRobot episode data flows through the Reader, an ordered first group, raw slice reconstruction, and an ordered second group.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5f7fd"/>
+      <stop offset="1" stop-color="#deebff"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4c6f93"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="518" rx="30" fill="url(#bg)" stroke="#dfe7fb"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="50" y="38" width="720" height="74" rx="18" fill="#00366b"/>
+    <text x="410" y="82" font-size="18" font-weight="700" fill="#fff">Reader: raw + canonical values + original masks</text>
+
+    <path d="M410 112 V148" stroke="#4c6f93" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="50" y="154" width="720" height="74" rx="18" fill="#fff" stroke="#4c9aff" stroke-width="2"/>
+    <text x="410" y="198" font-size="18" font-weight="700" fill="#00366b">Group 1: same slices, independent stages, intersection</text>
+
+    <path d="M410 228 V264" stroke="#4c6f93" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="50" y="270" width="720" height="74" rx="18" fill="#ecf2fe" stroke="#6089fa" stroke-width="2"/>
+    <text x="410" y="314" font-size="18" font-weight="700" fill="#00366b">Rebuild each kept slice from raw</text>
+
+    <path d="M410 344 V380" stroke="#4c6f93" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="50" y="386" width="720" height="74" rx="18" fill="#fff" stroke="#19c8ff" stroke-width="2"/>
+    <text x="410" y="430" font-size="18" font-weight="700" fill="#0647f7">Group 2: same rebuilt slices, independent stages, intersection</text>
+  </g>
+</svg>

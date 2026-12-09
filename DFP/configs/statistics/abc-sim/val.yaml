@@ -1,0 +1,40 @@
+dataset_name: abc-sim-val
+dataset: ../../datasets/abc-sim/val.yaml
+worklist: null
+output_uri: ../../../outputs/abc-sim/val/statistics/q1_q99.json
+grouping:
+  mode: single
+expected_rows: 2187356
+tail_fraction: 0.02
+batch_size: 65536
+cache_dir: ../../../outputs/abc-sim/val/cache/statistics
+cache_max_bytes: 21474836480
+columns:
+  state_left_joint_position:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  state_right_joint_position:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  action_left_joint_position:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  action_right_joint_position:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5

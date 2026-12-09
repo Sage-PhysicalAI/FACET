@@ -1,0 +1,77 @@
+# Declare as the last pipeline group in the run YAML:
+#
+#   pipeline:
+#     ...
+#     - group: fk
+#       stages:
+#         fk_consistency:
+#           type: FKConsistencyFilter
+#           config: ../filters/fk_consistency.yaml
+#
+# Edit model_path and the signal/joint/link mapping for the target robot first.
+# Relative model_path values resolve against this file's directory. With auto,
+# the XML root selects the backend.
+type: FKConsistencyFilter
+not_applicable_policy: filter
+model_path: /absolute/path/to/robot.urdf
+model_format: auto
+# Pin the digest once the model is stable: with model_format also explicit,
+# `aggregate` then re-resolves this config without needing the asset present.
+model_sha256: null
+
+# null checks every strided frame. A finite value samples deterministically
+# across the entire episode, including its end, rather than only its prefix,
+# and must be >= min_valid_samples or no episode can ever collect evidence.
+frame_stride: 1
+max_samples: null
+min_valid_samples: 8
+
+# median: only the median error must stay within threshold, tolerating a few
+# frames beyond it. max: every sampled frame must stay within threshold -- note
+# that this covers the sampled frames, not every frame of the episode.
+threshold_statistic: median
+trans_threshold: 0.05
+rot_deg_threshold: 15.0
+filter_on_invalid_samples: true
+
+arms:
+  - name: right
+    joint_signal: joint
+    ee_signal: ee_pose
+    joint_dims: [0, 1, 2, 3, 4, 5, 6]
+
+    # joint_order and joint_signs apply before model_joint_names is zipped onto
+    # the values, in that order. With joint_order set, model_joint_names[i]
+    # names the joint holding joint_dims[joint_order[i]], and joint_signs[i]
+    # scales that same reordered position -- not joint_dims[i]. Both stay null
+    # when the signal already lists the joints in URDF order.
+    model_joint_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+    joint_order: null
+    joint_signs: null
+
+    # Every joint in model_joint_names must lie on the chain that moves
+    # ee_link; a joint elsewhere in the tree would be silently ignored.
+    ee_link: panda_link8
+    ee_target_type: link
+    base_link: panda_link0
+    base_target_type: link
+    logged_frame: world
+
+    # ee_pose must be canonical [xyz, rotvec]. rotation_dims must name an
+    # orientation group's rotvec output, so configure that group in the dataset
+    # YAML whenever the source stores RPY or quaternion values.
+    position_dims: [0, 1, 2]
+    rotation_dims: [3, 4, 5]
+
+    tcp_offset_fk: null
+    # A proper rotation matrix (orthonormal, det +1); integer entries are fine.
+    ee_rotation_offset: null
+    trans_threshold: null
+    rot_deg_threshold: null

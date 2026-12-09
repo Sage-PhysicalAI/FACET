@@ -1,0 +1,31 @@
+# Run: ties one dataset, one environment and one output location together.
+schema_version: 1
+dataset: dataset.example.yaml
+environment: environment.example.yaml
+
+output:
+  # Results are written below root_uri/<node>/<dataset key>/. Never place it inside the source.
+  root_uri: s3://your-bucket/annotations/v1
+  # Profile under `storage_profiles` in the environment file; omit for anonymous local access.
+  storage: output
+  # Shared directory for resume receipts; every host of the run must see the same path.
+  # state_uri: /path/to/shared-state/my_dataset
+  # Reroute selected output prefixes, for example {optical_flow/my_dataset: rerouted/flow}.
+  # prefix_mapping: {}
+  delivery_workers: 1          # Parallel uploads during publication, 1 to 16.
+  publication_workers: 4       # Datasets assembled concurrently, 1 to 8.
+
+execution:
+  # Node instances run concurrently; list ids here to serialize them in that order.
+  # node_order: [depth, clip]
+  max_parallel_nodes: 4
+  max_in_flight: 16            # Tasks admitted at once across all nodes.
+  max_attempts: 2              # Attempts per task before its failure stops the run.
+  task_timeout_seconds: 172800
+  progress_timeout_seconds: 172800
+  # true keeps scheduling other episodes after a task fails all attempts.
+  continue_on_error: false
+
+# Optional overrides of the dataset selection.
+# selection:
+#   episodes: [0, 1]

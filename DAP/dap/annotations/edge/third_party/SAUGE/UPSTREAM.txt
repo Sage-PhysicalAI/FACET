@@ -1,0 +1,10 @@
+This directory is a minimal vendored checkout of the SAUGE ViT-B inference
+source used by the dense2d edge pipeline.
+
+Repository: https://github.com/Star-xing1/SAUGE
+Commit: 63a258126e3ac27adf3a12d7b35dd77b8ffe1d1d
+
+Only the model and modified Segment Anything modules needed for the ViT-B
+inference path are included. See LICENSE for the upstream license. Model
+checkpoints are not stored in this source directory; they are declared in
+assets/assets.yaml.

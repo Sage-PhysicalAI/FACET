@@ -1,0 +1,32 @@
+# Node: one annotation component. Copy the templates you need from configs/nodes/ and list them
+# in the dataset file. Only `type`, `runtime` and the required `params` are mandatory; every other
+# parameter falls back to the default declared in dap/registry.py.
+#
+# Common keys of every node file:
+#   type          Node type (optical_flow, depth, normal, edge, keyframe, dinov2, clip,
+#                 instance_segmentation, robot_camera_calibration).
+#   runtime       Entry under `runtimes` in the environment file that provides the model process.
+#   resources     num_cpus and num_gpus reserved per worker.
+#   max_workers   Worker processes started for this node.
+#   max_in_flight_per_worker   Tasks admitted to one worker; above 1 the tasks overlap on the
+#                 same model (video nodes then need video_task_granularity: episode).
+#   video_task_granularity     Video nodes only. file: one task per whole video, resumed per
+#                 episode fragment. episode: one task per episode.
+#   params        Model and output parameters. Unknown names are rejected when the run is resolved.
+schema_version: 1
+type: optical_flow
+runtime: optical_flow
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+video_task_granularity: file
+params:
+  # FreeFlow weights directory or Hub repository id.
+  model: /path/to/assets/optical_flow/model
+  # Immutable revision of the weights; it is part of the identity of every result.
+  model_revision: replace-with-immutable-revision
+  batch_size: 8            # Adjacent-frame pairs per model batch.
+  flow_cap: 16.0           # Source-pixel displacement at the brightest visualization color.
+  crf: 23                  # H.264 quality, 0 (lossless) to 51.

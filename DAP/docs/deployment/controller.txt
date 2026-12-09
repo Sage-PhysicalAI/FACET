@@ -1,0 +1,41 @@
+# Observed 2026-09-28, Linux x86_64, Python 3.12.
+# Version snapshot, not a hash-locked or clean-install-certified environment.
+# Editable DAP/upstream sources installed separately; see ../../README.md.
+attrs==26.1.0
+beautifulsoup4==4.15.0
+boto3==1.43.103
+botocore==1.43.103
+certifi==2026.7.22
+charset-normalizer==3.5.1
+click==8.5.0
+filelock==4.0.4
+gdown==5.2.2
+idna==3.20
+iniconfig==2.3.0
+jmespath==1.1.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+loguru==0.7.3
+msgpack==1.2.2
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+packaging==26.3
+pluggy==1.6.0
+protobuf==7.36.2
+pyarrow==25.0.1
+pygments==2.21.0
+pysocks==1.7.1
+pytest==8.4.2
+python-dateutil==2.9.0.post0
+pyyaml==6.0.3
+ray==2.58.0
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.6.3
+s3transfer==0.19.2
+scipy==1.18.1
+six==1.17.0
+soupsieve==2.10
+tqdm==4.70.1
+typing-extensions==4.16.0
+urllib3==2.8.0

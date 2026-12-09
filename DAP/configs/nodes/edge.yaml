@@ -1,0 +1,28 @@
+# Object edge maps (SAUGE) as HEVC videos at the source resolution.
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: edge
+runtime: edge
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+video_task_granularity: file
+params:
+  # Source checkout of the SAUGE repository and its three checkpoints.
+  sauge_root: /path/to/edge/SAUGE
+  sam_ckpt: /path/to/assets/edge/sam_ckpt
+  sauge_ckpt: /path/to/assets/edge/sauge_ckpt
+  matched_ckpt: /path/to/assets/edge/matched_ckpt
+  model_revision: replace-with-immutable-revision
+  threshold: 0.4            # Mask probability threshold, 0 to 1.
+  crf: 26                   # HEVC quality, 0 to 51.
+  blur_kernel: 5            # Positive odd kernel of the mask blur.
+  points_per_side: 8        # Prompt points per image side.
+  points_per_batch: 64
+  batch_size: 4
+  prefetch_frames: 56
+  writer_queue_size: 4
+  encoder_threads: 4
+  tf32: true                # Allow TF32 GEMMs on Ampere and newer GPUs.

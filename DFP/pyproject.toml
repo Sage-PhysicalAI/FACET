@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-filter-pipeline"
+version = "0.2.0"
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE"]
+description = "Deterministic LeRobot V3 robot data filtering pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "pyarrow>=12.0",
+    "omegaconf>=2.3",
+    "boto3>=1.28",
+    "botocore>=1.31",
+    "tqdm>=4.66",
+    # >=22 raises InvalidVersion instead of returning a LegacyVersion, which the
+    # codebase_version check relies on to reject unparseable values.
+    "packaging>=22",
+]
+
+[project.optional-dependencies]
+similarity = ["faiss-cpu>=1.8"]
+dev = ["pytest>=7.4", "black==26.5.1"]
+# Only MJCF robot models need MuJoCo; keeping it optional lets the pipeline
+# install on interpreters and platforms without a mujoco wheel.
+mjcf = ["mujoco>=3.2,<4"]
+# FK diagnostic videos and C1/C3 need video/image support; keeping these
+# optional lets signal-only pipelines install without av or pillow wheels.
+diagnostics = ["av>=14", "pillow>=10"]
+# CPU URDF triangle projection + local Hugging Face SAM3 checkpoint inference.
+video-state = ["av>=14", "pillow>=10", "trimesh>=4", "torch>=2.7", "transformers>=5,<6", "torchvision>=0.22"]
+download = ["huggingface_hub>=0.20"]
+# Documentation site (Chinese + English): python -m mkdocs serve / build.
+docs = ["mkdocs-material==9.*", "mkdocs-static-i18n>=1.2,<2"]
+
+[project.scripts]
+dfp = "dfp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dfp", "dfp.*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs a real dataset under $DFP_DATA_ROOT (default datasets/ in the repository root)"]
+addopts = "-m 'not integration'"

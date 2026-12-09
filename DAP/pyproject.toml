@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-annotation-pipeline"
+version = "0.1.0"
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE"]
+description = "Ray execution and incremental publication for LeRobot annotations"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6,<7", "loguru>=0.7,<1", "filelock>=3"]
+
+[project.optional-dependencies]
+controller = ["ray==2.58.0", "boto3>=1.36,<2", "pyarrow>=18", "numpy>=1.26", "filelock>=3", "opencv-python-headless>=4.10,<5.1", "scipy>=1.11"]
+test = ["pytest>=8,<9", "setuptools>=68", "numpy>=1.26", "pyarrow>=18", "opencv-python-headless>=4.10,<5.1", "pandas>=2", "scipy>=1.11", "Pillow>=10", "av>=14", "mujoco>=3.2,<4"]
+
+[project.scripts]
+dap = "dap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dap*"]
+exclude = ["scratch*", "third_party*", "tests*", "scripts*", "dap.annotations.*.third_party*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"dap.annotations.normal" = ["third_party/**/*"]
+"dap.annotations.edge" = ["third_party/**/*"]

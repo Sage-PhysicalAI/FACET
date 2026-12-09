@@ -1,0 +1,17 @@
+dataset: ../datasets/svla_so101_pickplace.yaml
+output_root: outputs/svla_so101_pickplace
+partition: {num_shards: 1}
+executor: {kind: serial, workers: 1}
+pipeline:
+  - group: default
+    stages:
+      motionless:
+        type: MotionlessTrimFilter
+        config: ../filters/motionless.yaml
+      sudden_change:
+        type: SuddenChangeFilter
+        config: ../filters/sudden_change.yaml
+      trend_alignment:
+        type: TrendAlignmentFilter
+        config: ../filters/trend_alignment.yaml
+min_slice_frames: 1

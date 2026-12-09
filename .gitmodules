@@ -1,0 +1,12 @@
+[submodule "DAP/third_party/Depth-Anything-3"]
+	path = DAP/third_party/Depth-Anything-3
+	url = https://github.com/ByteDance-Seed/Depth-Anything-3.git
+[submodule "DAP/third_party/sam3"]
+	path = DAP/third_party/sam3
+	url = https://github.com/facebookresearch/sam3.git
+[submodule "DAP/third_party/simple-easyhec"]
+	path = DAP/third_party/simple-easyhec
+	url = https://github.com/StoneT2000/simple-easyhec.git
+[submodule "DAP/third_party/nvdiffrast"]
+	path = DAP/third_party/nvdiffrast
+	url = https://github.com/NVlabs/nvdiffrast.git

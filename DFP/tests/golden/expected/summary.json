@@ -1,0 +1,24 @@
+{
+    "failed": 0,
+    "filtered": 3,
+    "kept": 6,
+    "kept_frames": 450,
+    "partition": {
+        "complete": true,
+        "completed_shards": 1,
+        "num_shards": 1
+    },
+    "per_stage": {
+        "motionless": {
+            "pass": 9
+        },
+        "sudden_change": {
+            "pass": 9
+        },
+        "trend_alignment": {
+            "filter": 3,
+            "pass": 6
+        }
+    },
+    "total": 9
+}

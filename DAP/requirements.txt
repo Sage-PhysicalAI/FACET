@@ -1,0 +1,4 @@
+# Asset/submodule setup tools only. Install the controller with -e '.[controller]'.
+PyYAML>=6.0,<7
+loguru>=0.7,<1
+gdown>=5,<6

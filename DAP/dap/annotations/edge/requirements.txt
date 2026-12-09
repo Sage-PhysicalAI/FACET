@@ -1,0 +1,13 @@
+# Production edge runtime. CUDA wheels come from the PyTorch cu121 index.
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.1.2+cu121
+torchvision==0.16.2+cu121
+triton==2.1.0
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+pyarrow==21.0.0
+loguru==0.7.3
+einops==0.8.2
+Pillow==11.3.0
+PyYAML==6.0.3

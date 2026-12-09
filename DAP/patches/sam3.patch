@@ -1,0 +1,275 @@
+diff --git a/sam3/model/sam3_base_predictor.py b/sam3/model/sam3_base_predictor.py
+index 13bd464..6ab2a07 100644
+--- a/sam3/model/sam3_base_predictor.py
++++ b/sam3/model/sam3_base_predictor.py
+@@ -133,6 +133,13 @@ class Sam3BasePredictor:
+             init_kwargs["async_loading_frames"] = self.async_loading_frames
+         if hasattr(self, "video_loader_type"):
+             init_kwargs["video_loader_type"] = self.video_loader_type
++        # SAM 3.1 multiplex init_state intentionally omits
++        # offload_state_to_cpu.  Keep the public request API shared while only
++        # passing parameters accepted by the concrete model implementation.
++        import inspect
++
++        valid_params = set(inspect.signature(self.model.init_state).parameters)
++        init_kwargs = {k: v for k, v in init_kwargs.items() if k in valid_params}
+         inference_state = self.model.init_state(**init_kwargs)
+ 
+         if not session_id:
+diff --git a/sam3/model/sam3_multiplex_base.py b/sam3/model/sam3_multiplex_base.py
+index e4df5d3..b81c7b0 100644
+--- a/sam3/model/sam3_multiplex_base.py
++++ b/sam3/model/sam3_multiplex_base.py
+@@ -33,10 +33,12 @@ SAM3_COLLECTIVE_OP_TIMEOUT_SEC = int(os.getenv("SAM3_COLLECTIVE_OP_TIMEOUT_SEC",
+ 
+ logger = get_logger(__name__)
+ 
+-if torch.cuda.get_device_properties(0).major >= 8:
+-    # turn on tfloat32 for Ampere GPUs (https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices)
+-    torch.backends.cuda.matmul.allow_tf32 = True
+-    torch.backends.cudnn.allow_tf32 = True
++if torch.cuda.is_available():
++    device_props = torch.cuda.get_device_properties(0)
++    if device_props.major >= 8:
++        # turn on tfloat32 for Ampere GPUs (https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices)
++        torch.backends.cuda.matmul.allow_tf32 = True
++        torch.backends.cudnn.allow_tf32 = True
+ 
+ 
+ class Sam3MultiplexTrackerPredictor(nn.Module):
+diff --git a/sam3/model/sam3_multiplex_detector.py b/sam3/model/sam3_multiplex_detector.py
+index 435d6d6..8528386 100644
+--- a/sam3/model/sam3_multiplex_detector.py
++++ b/sam3/model/sam3_multiplex_detector.py
+@@ -315,6 +315,32 @@ class Sam3MultiplexImageBase(Sam3Image):
+ 
+ 
+ class Sam3MultiplexDetector(Sam3MultiplexImageBase):
++    @staticmethod
++    def _tracking_frame_range(
++        num_frames: int,
++        max_frame_num_to_track: Optional[int],
++        propagate_in_video_start_frame_idx: Optional[int],
++        track_in_reverse: bool,
++    ):
++        """Return the half-open frame range allowed for one propagation.
++
++        ``max_frame_num_to_track`` follows the tracking predictor's public
++        convention: it is the maximum frame-index distance from the start
++        frame, rather than an exclusive end index.  The start frame is part
++        of forward propagation and is excluded from reverse propagation
++        because the prompt frame is already processed separately.
++        """
++        if max_frame_num_to_track is None:
++            return 0, num_frames
++
++        start = 0 if propagate_in_video_start_frame_idx is None else int(
++            propagate_in_video_start_frame_idx
++        )
++        max_distance = max(0, int(max_frame_num_to_track))
++        if track_in_reverse:
++            return max(0, start - max_distance), min(num_frames, start)
++        return max(0, start), min(num_frames, start + max_distance + 1)
++
+     def __init__(
+         self,
+         *args,
+@@ -365,36 +391,23 @@ class Sam3MultiplexDetector(Sam3MultiplexImageBase):
+         Compute the FA detection outputs in a distributed manner, where all GPUs process
+         a chunk of frames (equal to the number of GPUs) at once and store them in cache.
+         """
+-        # Calculate valid frame range based on max_frame_num_to_track
+-        # We prevent pre-fetching beyond the tracking window relative to current frame
+-        if max_frame_num_to_track is not None:
+-            if propagate_in_video_start_frame_idx is None:
+-                propagate_in_video_start_frame_idx = 0
+-            if track_in_reverse:
+-                # When going backwards, limit how far back we can go from current frame
+-                valid_frame_start = max(
+-                    0,
+-                    propagate_in_video_start_frame_idx - max_frame_num_to_track + 1,
+-                )
+-                valid_frame_end = num_frames
+-            else:
+-                # When going forwards, limit how far ahead we can go from current frame
+-                valid_frame_start = 0
+-                valid_frame_end = min(
+-                    num_frames,
+-                    propagate_in_video_start_frame_idx + max_frame_num_to_track,
+-                )
+-        else:
+-            # No tracking limit specified, use full video range
+-            valid_frame_start = 0
+-            valid_frame_end = num_frames
++        # Use the same half-open tracking range as the batched path below.
++        # max_frame_num_to_track is a frame-index distance, not an end index.
++        valid_frame_start, valid_frame_end = self._tracking_frame_range(
++            num_frames=num_frames,
++            max_frame_num_to_track=max_frame_num_to_track,
++            propagate_in_video_start_frame_idx=propagate_in_video_start_frame_idx,
++            track_in_reverse=track_in_reverse,
++        )
+ 
+         # Step 1: fetch the FA outputs in the current chunk from buffer
+         frame_idx_curr_b = frame_idx - frame_idx % self.world_size
+         frame_idx_curr_e = min(frame_idx_curr_b + self.world_size, num_frames)
+ 
+-        # Clamp the current chunk to the valid tracking range
+-        frame_idx_curr_b = max(frame_idx_curr_b, valid_frame_start)
++        # Keep the chunk aligned to ``world_size``.  The distributed gather
++        # below requires every rank to contribute one slot; the chunk may
++        # therefore include a small pre-start prefix, which is never yielded
++        # by the tracking predictor.
+         frame_idx_curr_e = min(frame_idx_curr_e, valid_frame_end)
+         # in case the current frame's FA results are not in the buffer yet, build the current chunk
+         # (this should only happen on the first chunk, since we are also building the next chunk below)
+@@ -679,7 +692,8 @@ class Sam3MultiplexDetector(Sam3MultiplexImageBase):
+             nms_prob_thresh: Probability threshold for NMS.
+             nms_iou_thresh: IoU threshold for NMS.
+             nms_use_iom: Whether to use IoM for NMS.
+-            max_frame_num_to_track: Maximum number of frames to track.
++            max_frame_num_to_track: Maximum frame-index distance from the
++                propagation start frame. The resulting range is half-open.
+             propagate_in_video_start_frame_idx: Start frame index for propagation.
+             feature_cache: Optional dictionary for backbone feature caching.
+             batch_size: Number of frames to batch together per GPU (default: 16).
+@@ -687,30 +701,23 @@ class Sam3MultiplexDetector(Sam3MultiplexImageBase):
+         Returns:
+             Tuple of (out, backbone_out) where out contains detection results for frame_idx.
+         """
+-        # Calculate valid frame range based on max_frame_num_to_track
+-        if max_frame_num_to_track is not None:
+-            if propagate_in_video_start_frame_idx is None:
+-                propagate_in_video_start_frame_idx = 0
+-            if track_in_reverse:
+-                valid_frame_start = (
+-                    propagate_in_video_start_frame_idx - max_frame_num_to_track + 1
+-                )
+-                valid_frame_end = propagate_in_video_start_frame_idx
+-            else:
+-                valid_frame_start = propagate_in_video_start_frame_idx
+-                valid_frame_end = (
+-                    propagate_in_video_start_frame_idx + max_frame_num_to_track
+-                )
+-        else:
+-            valid_frame_start = 0
+-            valid_frame_end = num_frames
++        # Keep the batched path aligned with the tracking predictor: the
++        # argument is a frame-index distance and the internal range is
++        # half-open. This includes the final video frame when the caller asks
++        # to propagate through it.
++        valid_frame_start, valid_frame_end = self._tracking_frame_range(
++            num_frames=num_frames,
++            max_frame_num_to_track=max_frame_num_to_track,
++            propagate_in_video_start_frame_idx=propagate_in_video_start_frame_idx,
++            track_in_reverse=track_in_reverse,
++        )
+ 
+         # Initialize grounding_buffer if not present
+         if "grounding_buffer" not in grounding_cache:
+             grounding_cache["grounding_buffer"] = {}
+ 
+         # Calculate chunk boundaries - use batch_size instead of world_size
+-        chunk_start = (frame_idx // batch_size) * batch_size
++        chunk_start = max((frame_idx // batch_size) * batch_size, valid_frame_start)
+         chunk_end = min(chunk_start + batch_size, valid_frame_end)
+         chunk_key = (chunk_start, chunk_end)
+ 
+diff --git a/sam3/model/video_tracking_multiplex.py b/sam3/model/video_tracking_multiplex.py
+index 8706d79..a550fa5 100644
+--- a/sam3/model/video_tracking_multiplex.py
++++ b/sam3/model/video_tracking_multiplex.py
+@@ -43,6 +43,8 @@ from sam3.sam.prompt_encoder import PositionEmbeddingRandom, PromptEncoder
+ from sam3.sam.transformer import TwoWayTransformer
+ from timm.models.layers import trunc_normal_
+ 
++logger = logging.getLogger(__name__)
++
+ 
+ # a large negative value as a placeholder score for missing objects
+ NO_OBJ_SCORE = -1024.0
+@@ -1290,6 +1292,7 @@ class VideoTrackingMultiplex(nn.Module):
+         self,
+         *,
+         frame_idx,
++        image=None,
+         is_init_cond_frame,
+         current_vision_feats,
+         current_vision_masks,
+diff --git a/sam3/model_builder.py b/sam3/model_builder.py
+index a5dea87..e3fdb48 100644
+--- a/sam3/model_builder.py
++++ b/sam3/model_builder.py
+@@ -1079,6 +1079,7 @@ def build_sam3_multiplex_video_predictor(
+     session_expiration_sec: int = 1200,
+     default_output_prob_thresh: float = 0.5,
+     async_loading_frames: bool = True,
++    batched_grounding_batch_size: int = 1,
+ ):
+     """
+     Build a fully-initialized Sam3MultiplexVideoPredictor.
+@@ -1100,6 +1101,8 @@ def build_sam3_multiplex_video_predictor(
+         session_expiration_sec: Session expiration timeout in seconds
+         default_output_prob_thresh: Default probability threshold for output masks
+         async_loading_frames: Whether to load frames asynchronously
++        batched_grounding_batch_size: Number of frames sent together through
++            the SAM segmentation head. Smaller values reduce peak VRAM.
+ 
+     Returns:
+         Sam3MultiplexVideoPredictor: The fully-initialized predictor
+@@ -1187,7 +1190,7 @@ def build_sam3_multiplex_video_predictor(
+         max_num_objects=max_num_objects,
+         postprocess_batch_size=16,
+         use_batched_grounding=True,
+-        batched_grounding_batch_size=16,
++        batched_grounding_batch_size=batched_grounding_batch_size,
+         max_num_kboxes=0,
+         sprinkle_removal_area=0,
+         is_multiplex=True,
+diff --git a/sam3/model/video_tracking_multiplex_demo.py b/sam3/model/video_tracking_multiplex_demo.py
+index 067907c..9d9b4fb 100644
+--- a/sam3/model/video_tracking_multiplex_demo.py
++++ b/sam3/model/video_tracking_multiplex_demo.py
+@@ -2567,9 +2567,40 @@ class VideoTrackingMultiplexDemo(VideoTrackingDynamicMultiplex):
+                 if obj_out is not None:
+                     obj_output_dict["non_cond_frame_outputs"][frame_idx] = obj_out
+
+-            # If all the conditioning frames have been removed, we also clear the tracking outputs
++            # Dynamic multiplex objects added on an already tracked frame can
++            # have their mask inputs in non-conditioning outputs. Before
++            # resetting the whole state, preserve those surviving references;
++            # otherwise object removal leaves live IDs with no tracking memory.
+             if len(output_dict["cond_frame_outputs"]) == 0:
+-                self._reset_tracking_results(inference_state)
++                remaining_input_frames = set()
++                for inputs in inference_state["point_inputs_per_obj"].values():
++                    remaining_input_frames.update(inputs)
++                for inputs in inference_state["mask_inputs_per_obj"].values():
++                    remaining_input_frames.update(inputs)
++                for input_frame_idx in sorted(remaining_input_frames):
++                    reference = output_dict["non_cond_frame_outputs"].get(input_frame_idx)
++                    if reference is None or reference["maskmem_features"] is None:
++                        continue
++                    output_dict["cond_frame_outputs"][input_frame_idx] = (
++                        output_dict["non_cond_frame_outputs"].pop(input_frame_idx)
++                    )
++                    consolidated_frame_inds["non_cond_frame_outputs"].discard(input_frame_idx)
++                    consolidated_frame_inds["cond_frame_outputs"].add(input_frame_idx)
++                    for container in (
++                        inference_state["output_dict_per_obj"],
++                        inference_state["temp_output_dict_per_obj"],
++                    ):
++                        for obj_outputs in container.values():
++                            if input_frame_idx in obj_outputs["non_cond_frame_outputs"]:
++                                obj_outputs["cond_frame_outputs"][input_frame_idx] = (
++                                    obj_outputs["non_cond_frame_outputs"].pop(input_frame_idx)
++                                )
++                if len(output_dict["cond_frame_outputs"]) == 0:
++                    self._reset_tracking_results(inference_state)
++                else:
++                    inference_state["first_ann_frame_idx"] = min(
++                        output_dict["cond_frame_outputs"]
++                    )
+
+         if not need_output:
+             return

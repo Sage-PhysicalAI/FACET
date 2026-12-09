@@ -1,0 +1,38 @@
+name: example_synth
+root_uri: datasets/example_synth
+duplicate_episode_policy: error
+
+signals:
+  state:
+    source_key: observation.state
+    include_dims: null
+    scale: null
+    dim_names: null
+    roles: null
+    orientation:
+      - {dims: [3, 4, 5], representation: rpy, unit: rad, output_name: null}
+  action:
+    source_key: action
+
+filter_overrides:
+  sudden_change:
+    inputs: [state, action]
+  motionless:
+    inputs: {score: [state], diagnostic: [action]}
+  trend_alignment:
+    comparisons:
+      - name: joint_abs
+        state_signal: state
+        action_signal: action
+        dims: [0, 1, 2, 3, 4, 5, 6]
+        dim_map: null
+        action_semantics: absolute
+        action_timing: leads_state
+        delta_compare_mode: integrate
+        mandatory_dims: [0, 1, 2, 3, 4, 5]
+        optional_dims: [6]
+        skip_dims: []
+        gripper_dims: [6]
+        threshold: null
+        gripper_threshold: null
+        not_applicable_policy: null

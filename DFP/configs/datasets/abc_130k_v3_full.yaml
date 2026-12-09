@@ -1,0 +1,180 @@
+name: abc130k_val_dress_the_teddy_bear_4cam_stereo_top__1920x1200__hevc
+root_uri: s3://your-bucket/public/real/ABC-130K-v3/val/dress_the_teddy_bear/schema=4cam_stereo_top__1920x1200__hevc
+duplicate_episode_policy: error
+
+signals:
+  state_left_joint_position:
+    source_key: states.left_joint.position
+    dim_names: [state.left.joint1.position, state.left.joint2.position, state.left.joint3.position, state.left.joint4.position, state.left.joint5.position, state.left.joint6.position]
+    roles: [joint, joint, joint, joint, joint, joint]
+  state_right_joint_position:
+    source_key: states.right_joint.position
+    dim_names: [state.right.joint1.position, state.right.joint2.position, state.right.joint3.position, state.right.joint4.position, state.right.joint5.position, state.right.joint6.position]
+    roles: [joint, joint, joint, joint, joint, joint]
+  state_left_joint_velocity:
+    source_key: states.left_joint.velocity
+    dim_names: [state.left.joint1.velocity, state.left.joint2.velocity, state.left.joint3.velocity, state.left.joint4.velocity, state.left.joint5.velocity, state.left.joint6.velocity]
+    roles: [velocity, velocity, velocity, velocity, velocity, velocity]
+  state_right_joint_velocity:
+    source_key: states.right_joint.velocity
+    dim_names: [state.right.joint1.velocity, state.right.joint2.velocity, state.right.joint3.velocity, state.right.joint4.velocity, state.right.joint5.velocity, state.right.joint6.velocity]
+    roles: [velocity, velocity, velocity, velocity, velocity, velocity]
+  state_left_joint_effort:
+    source_key: states.left_joint.effort
+    dim_names: [state.left.joint1.effort, state.left.joint2.effort, state.left.joint3.effort, state.left.joint4.effort, state.left.joint5.effort, state.left.joint6.effort]
+    roles: [other, other, other, other, other, other]
+  state_right_joint_effort:
+    source_key: states.right_joint.effort
+    dim_names: [state.right.joint1.effort, state.right.joint2.effort, state.right.joint3.effort, state.right.joint4.effort, state.right.joint5.effort, state.right.joint6.effort]
+    roles: [other, other, other, other, other, other]
+  state_left_gripper_position:
+    source_key: states.left_gripper.position
+    dim_names: [state.left.gripper.position]
+    roles: [gripper]
+  state_right_gripper_position:
+    source_key: states.right_gripper.position
+    dim_names: [state.right.gripper.position]
+    roles: [gripper]
+  state_left_ee_pose:
+    source_key: states.left_ee.position
+    dim_names: [state.left.ee.x, state.left.ee.y, state.left.ee.z, state.left.ee.roll, state.left.ee.pitch, state.left.ee.yaw]
+    orientation:
+      - dims: [3, 4, 5]
+        representation: rpy
+        unit: rad
+        output_name: state.left.ee.orientation
+  state_right_ee_pose:
+    source_key: states.right_ee.position
+    dim_names: [state.right.ee.x, state.right.ee.y, state.right.ee.z, state.right.ee.roll, state.right.ee.pitch, state.right.ee.yaw]
+    orientation:
+      - dims: [3, 4, 5]
+        representation: rpy
+        unit: rad
+        output_name: state.right.ee.orientation
+
+  action_left_joint_position:
+    source_key: actions.left_joint.position
+    dim_names: [action.left.joint1.position, action.left.joint2.position, action.left.joint3.position, action.left.joint4.position, action.left.joint5.position, action.left.joint6.position]
+    roles: [joint, joint, joint, joint, joint, joint]
+  action_right_joint_position:
+    source_key: actions.right_joint.position
+    dim_names: [action.right.joint1.position, action.right.joint2.position, action.right.joint3.position, action.right.joint4.position, action.right.joint5.position, action.right.joint6.position]
+    roles: [joint, joint, joint, joint, joint, joint]
+  action_left_gripper_position:
+    source_key: actions.left_gripper.position
+    dim_names: [action.left.gripper.position]
+    roles: [gripper]
+  action_right_gripper_position:
+    source_key: actions.right_gripper.position
+    dim_names: [action.right.gripper.position]
+    roles: [gripper]
+  action_left_ee_pose:
+    source_key: actions.left_ee.position
+    dim_names: [action.left.ee.x, action.left.ee.y, action.left.ee.z, action.left.ee.roll, action.left.ee.pitch, action.left.ee.yaw]
+    orientation:
+      - dims: [3, 4, 5]
+        representation: rpy
+        unit: rad
+        output_name: action.left.ee.orientation
+  action_right_ee_pose:
+    source_key: actions.right_ee.position
+    dim_names: [action.right.ee.x, action.right.ee.y, action.right.ee.z, action.right.ee.roll, action.right.ee.pitch, action.right.ee.yaw]
+    orientation:
+      - dims: [3, 4, 5]
+        representation: rpy
+        unit: rad
+        output_name: action.right.ee.orientation
+
+filter_overrides:
+  motionless:
+    inputs:
+      score:
+        - state_left_joint_position
+        - state_right_joint_position
+        - state_left_gripper_position
+        - state_right_gripper_position
+      diagnostic:
+        - state_left_joint_velocity
+        - state_right_joint_velocity
+        - state_left_joint_effort
+        - state_right_joint_effort
+        - state_left_ee_pose
+        - state_right_ee_pose
+        - action_left_joint_position
+        - action_right_joint_position
+        - action_left_gripper_position
+        - action_right_gripper_position
+        - action_left_ee_pose
+        - action_right_ee_pose
+  sudden_change:
+    inputs:
+      - state_left_joint_position
+      - state_right_joint_position
+      - state_left_joint_velocity
+      - state_right_joint_velocity
+      - state_left_gripper_position
+      - state_right_gripper_position
+      - state_left_ee_pose
+      - state_right_ee_pose
+      - action_left_joint_position
+      - action_right_joint_position
+      - action_left_gripper_position
+      - action_right_gripper_position
+      - action_left_ee_pose
+      - action_right_ee_pose
+  trend_alignment:
+    comparisons:
+      - name: left_joint_abs
+        state_signal: state_left_joint_position
+        action_signal: action_left_joint_position
+        dims: [0, 1, 2, 3, 4, 5]
+        action_semantics: absolute
+        action_timing: leads_state
+        mandatory_dims: [0, 1, 2, 3, 4, 5]
+        not_applicable_policy: filter
+        low_motion_policy: keep
+      - name: right_joint_abs
+        state_signal: state_right_joint_position
+        action_signal: action_right_joint_position
+        dims: [0, 1, 2, 3, 4, 5]
+        action_semantics: absolute
+        action_timing: leads_state
+        mandatory_dims: [0, 1, 2, 3, 4, 5]
+        not_applicable_policy: filter
+        low_motion_policy: keep
+      - name: left_gripper_abs
+        state_signal: state_left_gripper_position
+        action_signal: action_left_gripper_position
+        dims: [0]
+        action_semantics: absolute
+        action_timing: leads_state
+        optional_dims: [0]
+        gripper_dims: [0]
+        not_applicable_policy: keep
+      - name: right_gripper_abs
+        state_signal: state_right_gripper_position
+        action_signal: action_right_gripper_position
+        dims: [0]
+        action_semantics: absolute
+        action_timing: leads_state
+        optional_dims: [0]
+        gripper_dims: [0]
+        not_applicable_policy: keep
+      - name: left_ee_abs
+        state_signal: state_left_ee_pose
+        action_signal: action_left_ee_pose
+        dims: [0, 1, 2, 3, 4, 5]
+        action_semantics: absolute
+        action_timing: leads_state
+        mandatory_dims: [0, 1, 2, 3, 4, 5]
+        not_applicable_policy: filter
+        low_motion_policy: keep
+      - name: right_ee_abs
+        state_signal: state_right_ee_pose
+        action_signal: action_right_ee_pose
+        dims: [0, 1, 2, 3, 4, 5]
+        action_semantics: absolute
+        action_timing: leads_state
+        mandatory_dims: [0, 1, 2, 3, 4, 5]
+        not_applicable_policy: filter
+        low_motion_policy: keep

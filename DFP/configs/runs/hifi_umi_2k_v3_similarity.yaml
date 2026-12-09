@@ -1,0 +1,14 @@
+dataset: ../datasets/hifi_umi_2k_v3_chunk0001_part0000.yaml
+output_root: outputs/hifi_similarity_example/filtered
+partition:
+  num_shards: 1
+executor:
+  kind: pool
+  workers: 4
+pipeline:
+  - group: deduplicate
+    stages:
+      episode_similarity:
+        type: EpisodeSimilarityFilter
+        config: ../filters/episode_similarity.yaml
+min_slice_frames: 1

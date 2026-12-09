@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="abc_yam_visual">
+  <link name="arm">
+    <visual>
+      <origin xyz="0 0 -0.0006" rpy="0 -0 1.5707963267948963" />
+      <geometry>
+        <mesh filename="assets/model2.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="link_1">
+    <visual>
+      <origin xyz="5.26159e-07 2.34355e-07 -0.0632" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="assets/model2__2.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="joint1" type="revolute">
+    <parent link="arm" />
+    <child link="link_1" />
+    <origin xyz="0 0 0.0631" rpy="0 -0 1.5707963267948963" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.61799" upper="3.05433" effort="100" velocity="10" />
+  </joint>
+  <link name="link_2">
+    <visual>
+      <origin xyz="0.0199992 -0.1041 -2.44738e-05" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__3.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0199992 -0.1041 -2.44738e-05" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__4.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.0199992 -0.1041 -2.44738e-05" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__5.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="joint2" type="revolute">
+    <parent link="link_1" />
+    <child link="link_2" />
+    <origin xyz="2.5e-05 -0.02 0.0409" rpy="1.5707963267948966 -0 1.5707963267948966" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3.66519" effort="100" velocity="10" />
+  </joint>
+  <link name="link_3">
+    <visual>
+      <origin xyz="-0.244001 0.104101 2.44738e-05" rpy="0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__6.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.244001 0.104101 2.44738e-05" rpy="0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__7.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.244001 0.104101 2.44738e-05" rpy="0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__8.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="-0.244001 0.104101 2.44738e-05" rpy="0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__9.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="joint3" type="revolute">
+    <parent link="link_2" />
+    <child link="link_3" />
+    <origin xyz="0.264 0 0" rpy="3.1415926535897931 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0" upper="3.66519" effort="100" velocity="10" />
+  </joint>
+  <link name="link_4">
+    <visual>
+      <origin xyz="0.00100023 0.164101 2.44738e-05" rpy="0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__10.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="joint4" type="revolute">
+    <parent link="link_3" />
+    <child link="link_4" />
+    <origin xyz="-0.245 -0.06 0" rpy="0 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="100" velocity="10" />
+  </joint>
+  <link name="link_5">
+    <visual>
+      <origin xyz="0 -0.0749971 0.203601" rpy="3.1415900000097934 -0 0" />
+      <geometry>
+        <mesh filename="assets/model2__11.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="joint5" type="revolute">
+    <parent link="link_4" />
+    <child link="link_5" />
+    <origin xyz="-0.074 -0.0395 2.5e-05" rpy="0 1.5707963267948966 1.5707963267948966" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="100" velocity="10" />
+  </joint>
+  <link name="link_6">
+    <visual>
+      <origin xyz="0 -0.164101 -0.110597" rpy="-1.5707963267948963 0 0" />
+      <geometry>
+        <mesh filename="assets/model2__12.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.164101 -0.110597" rpy="-1.5707963267948963 0 0" />
+      <geometry>
+        <mesh filename="assets/model2__13.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="joint6" type="revolute">
+    <parent link="link_5" />
+    <child link="link_6" />
+    <origin xyz="0 0.0353 0.0395" rpy="-1.5707963267948963 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.0944" upper="2.0944" effort="100" velocity="10" />
+  </joint>
+  <link name="link_left_finger">
+    <visual>
+      <origin xyz="0.171097 -0.203301 0.037" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__14.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.171097 -0.203301 0.037" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__15.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="left_finger" type="prismatic">
+    <parent link="link_6" />
+    <child link="link_left_finger" />
+    <origin xyz="-0.037 0.0392 0.0605" rpy="0 1.5707963267948963 -0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.00205" upper="0.0475" effort="100" velocity="10" />
+  </joint>
+  <link name="lf_rot" />
+  <joint name="fixed_lf_rot" type="fixed">
+    <parent link="link_left_finger" />
+    <child link="lf_rot" />
+    <origin xyz="0.0 -0.0392 0.037" rpy="-1.5707963267948966 -0 1.5707963267948966" />
+  </joint>
+  <link name="lf_down" />
+  <joint name="fixed_lf_down" type="fixed">
+    <parent link="lf_rot" />
+    <child link="lf_down" />
+    <origin xyz="-0.044 0.0 0.0" rpy="0 -0 0" />
+  </joint>
+  <link name="link_right_finger">
+    <visual>
+      <origin xyz="0.171097 -0.124901 -0.037" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__16.stl" />
+      </geometry>
+    </visual>
+    <visual>
+      <origin xyz="0.171097 -0.124901 -0.037" rpy="0 -1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="assets/model2__17.stl" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="right_finger" type="prismatic">
+    <parent link="link_6" />
+    <child link="link_right_finger" />
+    <origin xyz="0.037 -0.0392 0.0605" rpy="0 1.5707963267948963 -0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.0475" upper="0.00205" effort="100" velocity="10" />
+  </joint>
+  <link name="rf_rot" />
+  <joint name="fixed_rf_rot" type="fixed">
+    <parent link="link_right_finger" />
+    <child link="rf_rot" />
+    <origin xyz="0.0 0.0392 -0.037" rpy="1.5707963267948966 -0 -1.5707963267948966" />
+  </joint>
+  <link name="rf_down" />
+  <joint name="fixed_rf_down" type="fixed">
+    <parent link="rf_rot" />
+    <child link="rf_down" />
+    <origin xyz="0.044 0.0 0.0" rpy="0 -0 0" />
+  </joint>
+</robot>

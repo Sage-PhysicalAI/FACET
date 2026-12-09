@@ -1,0 +1,30 @@
+# UNVERIFIED against a real production frame. The intrinsics below assume the
+# 1920x1200 stream is the uncropped sensor image, giving
+# f = (1200/2)/tan(58deg/2) = 1082.4287 with square pixels. If the schema name's
+# "stereo" means a side-by-side pair, these are wrong and the frame-size check
+# will NOT catch it: inspect the first rendered frame for two copies of the
+# scene, then halve width and re-centre cx. See the first-run checklist in
+# docs/diagnostics/fk-video.md.
+video_key: observation.images.top
+
+# Camera pose in the scene world frame, MuJoCo/OpenGL convention: the camera
+# looks down its own -Z with +Y up. Composed from the amazon-far/abc scene XML
+# body chain gate_collision -> top_bar_center -> top_camera_d405 ->
+# top_camera_frame -> camera "top" (fovy 58).
+world_pos: [0.08600512, 0.0, 1.70432053]
+world_quat: [0.68301290, 0.18301197, -0.18301197, -0.68301290]
+
+width: 1920
+height: 1200
+fx: 1082.4287
+fy: 1082.4287
+cx: 960.0
+cy: 600.0
+
+arm_bases:
+  left:
+    pos: [0.2525, 0.31, 0.76]
+    quat: [1.0, 0.0, 0.0, 0.0]
+  right:
+    pos: [0.2525, -0.31, 0.76]
+    quat: [1.0, 0.0, 0.0, 0.0]

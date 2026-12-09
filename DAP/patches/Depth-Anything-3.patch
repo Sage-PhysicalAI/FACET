@@ -1,0 +1,51 @@
+diff --git a/src/depth_anything_3/model/dinov2/layers/swiglu_ffn.py b/src/depth_anything_3/model/dinov2/layers/swiglu_ffn.py
+index c8f58e5..bb0f937 100644
+--- a/src/depth_anything_3/model/dinov2/layers/swiglu_ffn.py
++++ b/src/depth_anything_3/model/dinov2/layers/swiglu_ffn.py
+@@ -4,7 +4,13 @@
+ # This source code is licensed under the license found in the
+ # LICENSE file in the root directory of this source tree.
+ 
++import importlib.util
++import json
++import sys
++from pathlib import Path
+ from typing import Callable, Optional
++
++import torch
+ import torch.nn.functional as F
+ from torch import Tensor, nn
+ 
+@@ -32,7 +38,32 @@ class SwiGLUFFN(nn.Module):
+         return self.w3(hidden)
+ 
+ 
++def _xformers_extensions_match_runtime() -> bool:
++    """Avoid importing a wheel compiled for another Torch/Python/CUDA runtime."""
++
++    spec = importlib.util.find_spec("xformers")
++    if spec is None or not spec.submodule_search_locations:
++        return False
++    build_info_path = Path(next(iter(spec.submodule_search_locations))) / "cpp_lib.json"
++    try:
++        build = json.loads(build_info_path.read_text())["version"]
++    except (OSError, KeyError, TypeError, json.JSONDecodeError):
++        return False
++
++    python_version = f"{sys.version_info.major}.{sys.version_info.minor}."
++    runtime_cuda = (
++        int(torch.version.cuda.replace(".", "")) if torch.version.cuda else None
++    )
++    return (
++        build.get("torch") == torch.__version__
++        and str(build.get("python", "")).startswith(python_version)
++        and build.get("cuda") == runtime_cuda
++    )
++
++
+ try:
++    if not _xformers_extensions_match_runtime():
++        raise ImportError("xFormers extensions do not match the active runtime")
+     from xformers.ops import SwiGLU
+ 
+     XFORMERS_AVAILABLE = True

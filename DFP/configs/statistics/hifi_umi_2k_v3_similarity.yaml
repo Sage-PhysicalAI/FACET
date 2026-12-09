@@ -1,0 +1,19 @@
+# First pass. For the full collection, set worklist to the discovered worklist JSON.
+dataset: ../datasets/hifi_umi_2k_v3_chunk0001_part0000.yaml
+worklist: null
+output_uri: ../../outputs/hifi_similarity_example/statistics.json
+state_key: observation.state
+valid_key: valid.state
+alignment: none
+min_valid_ratio: 0.95
+max_gap_frames: 5
+# Initial experiment value; calibrate with reviewed episode pairs before production.
+distance_threshold: 0.05
+candidate_k: 20
+backend: faiss
+workers: 8
+threads: 8
+batch_size: 65536
+search_batch_size: 2048
+cache_dir: /tmp/dfp-object-cache
+cache_max_bytes: 21474836480

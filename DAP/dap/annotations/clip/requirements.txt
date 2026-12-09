@@ -1,0 +1,3 @@
+# CLIP reuses the validated DINOv2 runtime and the local ml-4m checkout.
+-r ../dinov2/requirements.txt
+

@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/longxiang-ai/TransNormal-2",
+  "commit": "4ca4d0a238cca84da36c7886b69a11ceadc11039",
+  "version": "1.0.0",
+  "modifications": "None. Runtime sources and license files are copied byte-for-byte; imported under the project namespace.",
+  "files": {
+    "__init__.py": "d87ec806086d4eaa29faf5f6f4417f03526e7a17cf4d8738d9af30d661a605ad",
+    "pipeline.py": "9858fde8caf5fa23ee206d5a85387fc84e73df0ea8bcb5d8ba80d1a917f7d75c",
+    "lcm.py": "aea63d00a2d61a3e74b2bd3c85c5498bf3e415fd1c66389b33b6844b5ca7643c",
+    "grm.py": "6ce2c5819e858235458622aa805f74e58815abf8b80adbf37a0655fae6cf42f5",
+    "utils.py": "47f812065c40e39ea2c2e65e8403f0ae7104a962ef427da80246c88fe80b9a6e",
+    "LICENSE": "20f746f062c79450039374a8fa9d05851b21013d1a69eb9f82cbf3715f60833b",
+    "NOTICE": "b45be5013e32d79081c7828233861028d62d9baec37dcc0aea18ab5789ee2f82",
+    "licenses/CC-BY-NC-4.0.txt": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
+    "licenses/FLUX-NON-COMMERCIAL.md": "468d9f4332c0c895e9132c035982a40a12750092603a2e910913cb49aa887d3b"
+  }
+}

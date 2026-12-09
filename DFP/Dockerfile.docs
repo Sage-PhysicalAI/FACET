@@ -1,0 +1,15 @@
+FROM python:3.12-slim AS builder
+
+WORKDIR /src
+ARG SITE_URL=http://localhost:8080/
+ENV SITE_URL=${SITE_URL}
+COPY pyproject.toml README.md mkdocs.yml ./
+COPY scripts/mkdocs_hooks.py ./scripts/
+COPY docs ./docs
+RUN python -m pip install --no-cache-dir "mkdocs-material==9.*" "mkdocs-static-i18n>=1.2,<2" \
+    && mkdocs build --strict
+
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /src/site /usr/share/nginx/html
+EXPOSE 8080

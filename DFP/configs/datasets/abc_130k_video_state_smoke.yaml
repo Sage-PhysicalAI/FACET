@@ -1,0 +1,22 @@
+# Same 14D recording as abc_130k_v3_smoke; named C2 joint/gripper mappings.
+name: abc_130k_video_state_smoke
+root_uri: datasets/abc_130k_v3_smoke
+duplicate_episode_policy: error
+review_video_key: observation.images.top
+signals:
+  state_left_joint_position:
+    source_key: observation.state
+    include_dims: [0, 1, 2, 3, 4, 5]
+    roles: [joint, joint, joint, joint, joint, joint]
+  state_left_gripper_position:
+    source_key: observation.state
+    include_dims: [6]
+    roles: [gripper]
+  state_right_joint_position:
+    source_key: observation.state
+    include_dims: [7, 8, 9, 10, 11, 12]
+    roles: [joint, joint, joint, joint, joint, joint]
+  state_right_gripper_position:
+    source_key: observation.state
+    include_dims: [13]
+    roles: [gripper]

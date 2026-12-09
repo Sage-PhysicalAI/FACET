@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dfp-svg" viewBox="0 0 1080 610" role="img" aria-labelledby="fe-title fe-desc">
+  <title id="fe-title">Effects of the three built-in filters</title>
+  <desc id="fe-desc">Sudden change removes spike frames, motionless trim removes static head and tail, and trend alignment rejects an episode when action timing trails state.</desc>
+  <g font-family="system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <text x="44" y="58" fill="#00366b" font-size="22" font-weight="700">1 · Sudden Change</text>
+    <line x1="44" y1="172" x2="330" y2="172" stroke="#b0c5fc"/>
+    <polyline points="44,158 77,152 110,156 143,149 176,154 209,76 242,153 275,150 330,155" stroke="#0647f7" stroke-width="4"/>
+    <line x1="209" y1="70" x2="209" y2="190" stroke="#19c8ff" stroke-width="3" stroke-dasharray="7 7"/>
+    <text x="177" y="211" fill="#2d60e4" font-size="13">flagged frame</text>
+    <rect x="44" y="232" width="132" height="18" rx="9" fill="#0647f7" stroke="none"/>
+    <rect x="182" y="232" width="148" height="18" rx="9" fill="#0647f7" stroke="none"/>
+    <text x="44" y="278" fill="#4c6f93" font-size="13">keep_segments = [[0, 40], [41, 80]]</text>
+    <line x1="360" y1="40" x2="360" y2="290" stroke="#e7efff"/>
+    <text x="400" y="58" fill="#00366b" font-size="22" font-weight="700">2 · Motionless Trim</text>
+    <line x1="400" y1="172" x2="686" y2="172" stroke="#b0c5fc"/>
+    <polyline points="400,164 430,164 460,164 490,164 520,150 550,118 580,137 610,101 640,164 686,164" stroke="#0647f7" stroke-width="4"/>
+    <rect x="400" y="82" width="76" height="108" rx="8" fill="#19c8ff" opacity=".12" stroke="#19c8ff" stroke-dasharray="5 5"/>
+    <rect x="644" y="82" width="42" height="108" rx="8" fill="#19c8ff" opacity=".12" stroke="#19c8ff" stroke-dasharray="5 5"/>
+    <rect x="450" y="232" width="184" height="18" rx="9" fill="#0647f7" stroke="none"/>
+    <text x="400" y="278" fill="#4c6f93" font-size="13">keep_segments = [[18, 82]]</text>
+    <line x1="720" y1="40" x2="720" y2="290" stroke="#e7efff"/>
+    <text x="760" y="58" fill="#00366b" font-size="22" font-weight="700">3 · Trend Alignment</text>
+    <polyline points="760,158 792,150 824,130 856,140 888,105 920,122 952,90 984,110 1016,82" stroke="#0647f7" stroke-width="4"/>
+    <polyline points="760,178 792,176 824,170 856,158 888,150 920,130 952,140 984,105 1016,122" stroke="#19c8ff" stroke-width="4"/>
+    <path d="M888 202 H952" stroke="#19c8ff" stroke-width="2"/>
+    <path d="M888 196 v12 M952 196 v12" stroke="#19c8ff" stroke-width="2"/>
+    <text x="896" y="222" fill="#2d60e4" font-size="13">negative lag</text>
+    <rect x="760" y="240" width="256" height="18" rx="9" fill="#dbe6fd" stroke="none"/>
+    <path d="M760 240 L1016 258 M1016 240 L760 258" stroke="#2d60e4" stroke-width="2"/>
+    <text x="760" y="282" fill="#4c6f93" font-size="13">episode status = filtered</text>
+    <rect x="44" y="326" width="992" height="230" rx="18" fill="#f5f7fd" stroke="#dfe7fb"/>
+    <text x="72" y="366" fill="#00366b" font-size="19" font-weight="700">Groups are chained; stages compose within a group</text>
+    <text x="72" y="397" fill="#4c6f93" font-size="14">Stages in one group see the same slices. Their frame-level outputs are intersected before the next group.</text>
+    <rect x="84" y="441" width="216" height="50" rx="13" fill="#fff" stroke="#4c9aff"/>
+    <text x="115" y="472" fill="#00366b" font-size="14">Motion: [18,82)</text>
+    <text x="326" y="473" fill="#4c6f93" font-size="24">→</text>
+    <rect x="370" y="441" width="185" height="50" rx="13" fill="#fff" stroke="#4c9aff"/>
+    <text x="389" y="472" fill="#00366b" font-size="14">Sudden on rebuilt slice</text>
+    <text x="581" y="473" fill="#4c6f93" font-size="24">→</text>
+    <rect x="626" y="431" width="352" height="70" rx="13" fill="#00366b"/>
+    <text x="657" y="460" fill="#fff" font-size="14" font-weight="700">Merged: [18,40) [41,80)</text>
+    <text x="657" y="483" fill="#deebff" font-size="12">a same-group or later episode filter can reject the episode</text>
+  </g>
+</svg>

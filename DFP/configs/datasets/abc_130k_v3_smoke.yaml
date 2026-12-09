@@ -1,0 +1,75 @@
+name: abc_130k_v3_smoke
+root_uri: datasets/abc_130k_v3_smoke
+duplicate_episode_policy: error
+
+# Dataset schema from meta/info.json: observation.state and action are both
+# fourteen-dimensional absolute joint-space signals. Dimensions 0-6 belong to
+# the left arm and dimensions 7-13 to the right arm; dimensions 6 and 13 are
+# grippers. Action roles are explicit because names such as left_arm_action_1
+# do not otherwise infer the "joint" role.
+signals:
+  state:
+    source_key: observation.state
+    include_dims: null
+    scale: null
+    dim_names: null
+    roles:
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - gripper
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - gripper
+    orientation: []
+  action:
+    source_key: action
+    include_dims: null
+    scale: null
+    dim_names: null
+    roles:
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - gripper
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - joint
+      - gripper
+    orientation: []
+
+filter_overrides:
+  sudden_change:
+    inputs: [state, action]
+  motionless:
+    inputs: {score: [state], diagnostic: [action]}
+  trend_alignment:
+    comparisons:
+      - name: bimanual_joint_abs
+        state_signal: state
+        action_signal: action
+        dims: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        dim_map: null
+        action_semantics: absolute
+        action_timing: leads_state
+        delta_compare_mode: integrate
+        mandatory_dims: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
+        optional_dims: [6, 13]
+        skip_dims: []
+        gripper_dims: [6, 13]
+        threshold: null
+        gripper_threshold: null
+        not_applicable_policy: null

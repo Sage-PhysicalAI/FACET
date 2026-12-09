@@ -1,0 +1,29 @@
+assets: []
+manual_assets:
+- name: sam_vit_b_01ec64.pth
+  target: scratch/assets/edge/sam_vit_b_01ec64.pth
+  pipelines:
+  - edge
+  required: true
+  sha256: ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912
+  size_bytes: 375042383
+  instructions: Obtain the matching checkpoint from your authorized model asset maintainer;
+    no verified public URL is configured.
+- name: sauge_matched_bsds.pth
+  target: scratch/assets/edge/sauge_matched_bsds.pth
+  pipelines:
+  - edge
+  required: true
+  sha256: ecef66d07ed4509aa439a15f4bf7b3e1316463291956ae0752585bc089bf3bef
+  size_bytes: 92978
+  instructions: Obtain the matching checkpoint from your authorized model asset maintainer;
+    no verified public URL is configured.
+- name: sauge_vitb.pth
+  target: scratch/assets/edge/sauge_vitb.pth
+  pipelines:
+  - edge
+  required: true
+  sha256: 0f3674b6a94f5bfb45abc8dccb5392d7c63e63d2f67ada50e76012e626b8c214
+  size_bytes: 5690599
+  instructions: Obtain the matching checkpoint from your authorized model asset maintainer;
+    no verified public URL is configured.

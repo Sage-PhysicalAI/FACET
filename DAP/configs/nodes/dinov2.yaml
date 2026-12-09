@@ -1,0 +1,22 @@
+# DINOv2 patch features with VQ tokens, sampled from each episode and stored as Parquet parts.
+# `sample_all_frames: true` and `sample_fps: 30` cover every source frame.
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: dinov2
+runtime: dinov2
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+params:
+  model: facebook/dinov2-base                      # Hub repository id or local directory.
+  model_revision: replace-with-immutable-revision   # 40-hex commit of a Hub model.
+  patch_vq_model: EPFL-VILAB/4M_tokenizers_DINOv2-B14_8k_224-448
+  patch_vq_revision: replace-with-immutable-revision
+  sample_fps: 2.0          # Sampling rate, 2 to 30 frames per second.
+  input_size: 448          # 224 to 448, a multiple of the patch size 14.
+  batch_size: 32
+  sample_all_frames: false
+  rows_per_part: 16384     # Rows per uploaded Parquet part.
+  prefetch_batches: 2

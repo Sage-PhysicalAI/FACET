@@ -1,0 +1,171 @@
+site_name: DFP Documentation
+site_description: Deterministic filtering for LeRobot V3 datasets
+site_url: !ENV [SITE_URL, "http://localhost:8000/"]
+repo_url: https://github.com/Sage-PhysicalAI/FACET
+repo_name: Sage-PhysicalAI/FACET
+edit_uri: edit/main/DFP/docs/
+
+# Bilingual site (mkdocs-static-i18n). English pages are the files without a language
+# suffix and are served under the root; Chinese pages carry the ".zh.md" suffix and live
+# under /zh/. The header's language menu opens the current page in the other language.
+# Every page starts with a "[English](x.md) | [简体中文](x.zh.md)" line for reading on
+# GitHub; scripts/mkdocs_hooks.py removes it on the site. See docs/extending/development.md.
+
+theme:
+  name: material
+  language: en
+  font: false
+  logo: assets/images/logo.svg
+  favicon: assets/images/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # No custom toggle names: Material then labels the buttons in the language of each build.
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+  features:
+    - content.action.edit
+    - content.action.view
+    # navigation.instant is left out on purpose: it is incompatible with the page-aware
+    # language switcher of mkdocs-static-i18n (the switcher is what the site needs).
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - search.highlight
+    - search.share
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          nav_translations:
+            Overview: 概览
+            Get started: 快速开始
+            Installation and first run: 安装与首次运行
+            Configure a dataset: 配置一个数据集
+            Signal preprocessing: 信号预处理
+            End-to-end example: 端到端示例
+            User guide: 使用指南
+            Running, sharding and aggregation: 运行、分片与聚合
+            File queue and resume: 文件队列与断点恢复
+            Understanding the outputs: 理解输出
+            Worked examples: 示例结果
+            Global quantile statistics: 全局分位数统计
+            Episode features and similarity statistics: Episode 特征与去重
+            How filters combine: 组合规则
+            Diagnostics: 诊断
+            FK diagnostic videos: FK 诊断视频
+            Extending: 扩展
+            Implementing a new filter: 实现新的 Filter
+            Development and tests: 开发与测试
+            Reference: 参考
+            Configuration fields: 配置字段
+            Self-hosting: Self-host 部署
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+exclude_docs: |
+  superpowers/
+
+validation:
+  omitted_files: warn
+  unrecognized_links: warn
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra:
+  alternate:
+    - name: English
+      link: /
+      lang: en
+    - name: 简体中文
+      link: /zh/
+      lang: zh
+
+nav:
+  - Overview: index.md
+  - Get started:
+      - Installation and first run: getting-started.md
+      - Configure a dataset: configuration.md
+      - Signal preprocessing: signals.md
+      - End-to-end example: tutorial.md
+  - User guide:
+      - Running, sharding and aggregation: running.md
+      - File queue and resume: file-queue.md
+      - Understanding the outputs: outputs.md
+      - Worked examples: examples.md
+      - Global quantile statistics: statistics/quantile-statistics.md
+      - Episode features and similarity statistics: statistics/episode-similarity.md
+  - Filters:
+      - How filters combine: filters/index.md
+      - filters/sudden-change.md
+      - filters/motionless.md
+      - filters/human-motion.md
+      - filters/trend-alignment.md
+      - filters/fk-consistency.md
+      - filters/extreme-value.md
+      - filters/instruction-consistency.md
+      - filters/video-quality.md
+      - filters/video-state-consistency.md
+      - filters/episode-similarity.md
+  - Diagnostics:
+      - FK diagnostic videos: diagnostics/fk-video.md
+  - Extending:
+      - Implementing a new filter: extending/new-filter.md
+      - Development and tests: extending/development.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Configuration fields: reference/config.md
+      - Self-hosting: self-hosting.md
+
+copyright: Copyright &copy; 2026 DFP contributors

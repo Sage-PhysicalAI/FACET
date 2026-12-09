@@ -1,0 +1,34 @@
+# Verified against a real frame of the abc_130k_v3_smoke top stream: projecting
+# the two arm bases lands them on their base mounts, and (0.9, 0, 1.0) lands on
+# the back wall.
+video_key: observation.images.top
+
+# Camera pose in the scene world frame, MuJoCo/OpenGL convention: the camera
+# looks down its own -Z with +Y up. Composed from the amazon-far/abc scene XML
+# body chain gate_collision -> top_bar_center -> top_camera_d405 ->
+# top_camera_frame -> camera "top" (fovy 58).
+world_pos: [0.08600512, 0.0, 1.70432053]
+world_quat: [0.68301290, 0.18301197, -0.18301197, -0.68301290]
+
+# Intrinsics of the recorded frame, in pixels. This stream letterboxes a 4:3
+# source into a 224x224 box: scanning per-row maxima shows the content occupies
+# rows 28..194, so fy follows that 167-row height and cy sits at its centre.
+# Deriving fy from the full 224-row frame height puts every point roughly 20 px
+# off. See docs/diagnostics/fk-video.md for the derivation recipes.
+width: 224
+height: 224
+fx: 150.6380
+fy: 150.6380
+cx: 112.0
+cy: 111.5
+
+# Each arm's comparison frame in the scene world frame. With logged_frame: base
+# and base_link: arm, the comparison frame is the scene's left_arm/right_arm
+# body, which the scene XML places with identity orientation.
+arm_bases:
+  left:
+    pos: [0.2525, 0.31, 0.76]
+    quat: [1.0, 0.0, 0.0, 0.0]
+  right:
+    pos: [0.2525, -0.31, 0.76]
+    quat: [1.0, 0.0, 0.0, 0.0]

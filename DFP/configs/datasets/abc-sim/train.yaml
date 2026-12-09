@@ -1,0 +1,93 @@
+name: abc_sim_train
+root_uri: s3://your-bucket/public/sim/abc-sim/train
+duplicate_episode_policy: error
+signals:
+  state_left_joint_position:
+    source_key: states.left_joint.position
+    dim_names:
+    - state.left.joint1
+    - state.left.joint2
+    - state.left.joint3
+    - state.left.joint4
+    - state.left.joint5
+    - state.left.joint6
+    roles:
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+  state_left_gripper_position:
+    source_key: states.left_gripper.position
+    dim_names:
+    - state.left.gripper1
+    roles:
+    - gripper
+  state_right_joint_position:
+    source_key: states.right_joint.position
+    dim_names:
+    - state.right.joint1
+    - state.right.joint2
+    - state.right.joint3
+    - state.right.joint4
+    - state.right.joint5
+    - state.right.joint6
+    roles:
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+  state_right_gripper_position:
+    source_key: states.right_gripper.position
+    dim_names:
+    - state.right.gripper1
+    roles:
+    - gripper
+  action_left_joint_position:
+    source_key: actions.left_joint.position
+    dim_names:
+    - action.left.joint1
+    - action.left.joint2
+    - action.left.joint3
+    - action.left.joint4
+    - action.left.joint5
+    - action.left.joint6
+    roles:
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+  action_left_gripper_position:
+    source_key: actions.left_gripper.position
+    dim_names:
+    - action.left.gripper1
+    roles:
+    - gripper
+  action_right_joint_position:
+    source_key: actions.right_joint.position
+    dim_names:
+    - action.right.joint1
+    - action.right.joint2
+    - action.right.joint3
+    - action.right.joint4
+    - action.right.joint5
+    - action.right.joint6
+    roles:
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+    - joint
+  action_right_gripper_position:
+    source_key: actions.right_gripper.position
+    dim_names:
+    - action.right.gripper1
+    roles:
+    - gripper
+review_video_key: observation.images.top

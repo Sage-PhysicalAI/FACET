@@ -1,0 +1,94 @@
+# Environment: execution settings shared by every node of a run.
+#
+# Model processes do not inherit the controller's Python or library paths. Each runtime names the
+# interpreter and working directory of one node's environment; relative paths are resolved against
+# this file. `identity` must change whenever that environment's locked dependencies or model assets
+# change: it is part of the identity of every result.
+# `worker_capability` is a custom Ray resource: only hosts that advertise it run that node's
+# workers, which keeps model environments on the machines prepared for them.
+schema_version: 1
+
+ray:
+  address: auto                # Ray address of the cluster; the controller joins it.
+
+scratch:
+  # Worker-local directory for staged inputs and unpublished outputs.
+  directory: /var/tmp/dap
+  max_task_bytes: 107374182400      # Largest task input that may be staged, in bytes.
+  cache_bytes: 536870912000         # Local input cache; 0 disables it.
+
+# Credentials read from the provider's default chain, here ~/.aws/credentials on each host.
+storage_profiles:
+  source:
+    credential_profile: annotation-source
+    region: us-east-1
+  output:
+    credential_profile: annotation-output
+    region: us-east-1
+
+runtimes:
+  optical_flow:
+    python: /path/to/envs/optical_flow/bin/python
+    working_dir: ..
+    identity: optical_flow-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_optical_flow
+  depth:
+    python: /path/to/envs/depth/bin/python
+    working_dir: ..
+    identity: depth-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_depth
+    env:
+      DA3_REPO: /path/to/sources/Depth-Anything-3
+      DA3_MODEL_DIR: /path/to/assets/da3
+  normal:
+    python: /path/to/envs/normal/bin/python
+    working_dir: ..
+    identity: normal-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_normal
+    env:
+      # Worker-local root of the compiler caches.
+      DAP_NORMAL_CACHE_ROOT: /tmp
+  edge:
+    python: /path/to/envs/edge/bin/python
+    working_dir: ..
+    identity: edge-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_edge
+  keyframe:
+    python: /path/to/envs/keyframe/bin/python
+    working_dir: ..
+    identity: keyframe-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_keyframe
+    env:
+      FLORA_RUNTIME_ROOT: /path/to/assets/flora/runtime
+      FLORA_MODEL_CACHE: /path/to/assets/flora/models
+  dinov2:
+    python: /path/to/envs/dinov2/bin/python
+    working_dir: ..
+    identity: dinov2-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_dinov2
+    env:
+      HF_HOME: /path/to/cache/huggingface
+  clip:
+    python: /path/to/envs/clip/bin/python
+    working_dir: ..
+    identity: clip-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_clip
+    env:
+      HF_HOME: /path/to/cache/huggingface
+  instance_segmentation:
+    python: /path/to/envs/instance_segmentation/bin/python
+    working_dir: ..
+    identity: instance_segmentation-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_instance_segmentation
+    env:
+      # Interpreters of the SAM and VLM children and the root of pinned third-party sources.
+      SAM3_PY: /path/to/envs/sam3/bin/python
+      VLM_PY: /path/to/envs/vlm/bin/python
+      ANNO_RESOURCE_ROOT: ..
+      SAM3_CKPT: /path/to/assets/sam3/sam3.1_multiplex.pt
+      VLM_MODEL_PATH: /path/to/assets/Qwen3-VL-8B-Instruct
+  robot_camera_calibration:
+    python: /path/to/envs/robot_camera_calibration/bin/python
+    working_dir: ..
+    identity: robot_camera_calibration-replace-with-locked-dependencies-and-assets-digest
+    worker_capability: runtime_robot_camera_calibration

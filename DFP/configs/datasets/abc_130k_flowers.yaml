@@ -1,0 +1,95 @@
+# Shared by statistics and filtering: do not independently change this mapping.
+# Indices match the supplied 50D state / 26D action sample.
+# Statistics: 36 dimensions (6 joints + 3 XYZ, state/action, both arms).
+# Largest selected raw index is 22, NOT a selected dimension count.
+# FK additionally uses state EE poses below; statistics mappings stay unchanged.
+# Omitted from statistics: rotations; state velocities 26..37 and efforts 38..49.
+name: abc130k_flowers_pilot
+root_uri: s3://your-bucket/public/real/ABC-130K-v3/train/arrange_the_flowers_into_the_vase/schema=4cam_stereo_top__1920x1200__hevc
+duplicate_episode_policy: error
+signals:
+  state_left_joint_position:
+    source_key: observation.state
+    include_dims: [0, 1, 2, 3, 4, 5]
+    dim_names: [state.left.joint1, state.left.joint2, state.left.joint3, state.left.joint4, state.left.joint5,
+      state.left.joint6]
+    roles: [joint, joint, joint, joint, joint, joint]
+  state_left_gripper_position:
+    source_key: observation.state
+    include_dims: [6]
+    dim_names: [state.left.gripper]
+    roles: [gripper]
+  state_left_ee_position:
+    source_key: observation.state
+    include_dims: [7, 8, 9]
+    dim_names: [state.left.x, state.left.y, state.left.z]
+    roles: [ee_pos, ee_pos, ee_pos]
+  state_right_joint_position:
+    source_key: observation.state
+    include_dims: [13, 14, 15, 16, 17, 18]
+    dim_names: [state.right.joint1, state.right.joint2, state.right.joint3, state.right.joint4, state.right.joint5,
+      state.right.joint6]
+    roles: [joint, joint, joint, joint, joint, joint]
+  state_right_gripper_position:
+    source_key: observation.state
+    include_dims: [19]
+    dim_names: [state.right.gripper]
+    roles: [gripper]
+  state_right_ee_position:
+    source_key: observation.state
+    include_dims: [20, 21, 22]
+    dim_names: [state.right.x, state.right.y, state.right.z]
+    roles: [ee_pos, ee_pos, ee_pos]
+  action_left_joint_position:
+    source_key: action
+    include_dims: [0, 1, 2, 3, 4, 5]
+    dim_names: [action.left.joint1, action.left.joint2, action.left.joint3, action.left.joint4, action.left.joint5,
+      action.left.joint6]
+    roles: [joint, joint, joint, joint, joint, joint]
+  action_left_gripper_position:
+    source_key: action
+    include_dims: [6]
+    dim_names: [action.left.gripper]
+    roles: [gripper]
+  action_left_ee_position:
+    source_key: action
+    include_dims: [7, 8, 9]
+    dim_names: [action.left.x, action.left.y, action.left.z]
+    roles: [ee_pos, ee_pos, ee_pos]
+  action_right_joint_position:
+    source_key: action
+    include_dims: [13, 14, 15, 16, 17, 18]
+    dim_names: [action.right.joint1, action.right.joint2, action.right.joint3, action.right.joint4, action.right.joint5,
+      action.right.joint6]
+    roles: [joint, joint, joint, joint, joint, joint]
+  action_right_gripper_position:
+    source_key: action
+    include_dims: [19]
+    dim_names: [action.right.gripper]
+    roles: [gripper]
+  action_right_ee_position:
+    source_key: action
+    include_dims: [20, 21, 22]
+    dim_names: [action.right.x, action.right.y, action.right.z]
+    roles: [ee_pos, ee_pos, ee_pos]
+  state_left_ee_pose:
+    source_key: observation.state
+    include_dims: [7, 8, 9, 10, 11, 12]
+    dim_names: [state.left.ee.x, state.left.ee.y, state.left.ee.z, state.left.ee.roll, state.left.ee.pitch,
+      state.left.ee.yaw]
+    orientation:
+    - dims: [3, 4, 5]
+      representation: rpy
+      unit: rad
+      output_name: state.left.ee.orientation
+  state_right_ee_pose:
+    source_key: observation.state
+    include_dims: [20, 21, 22, 23, 24, 25]
+    dim_names: [state.right.ee.x, state.right.ee.y, state.right.ee.z, state.right.ee.roll, state.right.ee.pitch,
+      state.right.ee.yaw]
+    orientation:
+    - dims: [3, 4, 5]
+      representation: rpy
+      unit: rad
+      output_name: state.right.ee.orientation
+review_video_key: observation.images.top_left_camera

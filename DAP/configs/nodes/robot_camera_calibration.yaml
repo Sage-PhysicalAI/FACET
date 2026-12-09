@@ -1,0 +1,104 @@
+# Camera calibration and robot endpoint traces for one selected camera.
+#
+# Three choices define the adapter; each is validated when the run is resolved:
+#   method      silhouette_fit    Fit the camera pose to SAM 3.1 robot silhouettes.
+#               source_export     Publish camera poses and endpoints supplied by the data source.
+#   robot       yam_scene         YAM forward kinematics rebuilt from a MuJoCo task scene.
+#               g1_urdf           G1 forward kinematics from a URDF, a visual mesh archive and CAD pad sites.
+#   intrinsics  episode_json      Camera K and D from a per-episode JSON export.
+#               scene_camera      K derived from the vertical field of view of a MuJoCo scene camera.
+#               episode_parameters K and D from the source camera parameters of the episode.
+#
+# Path templates may reference fields of the episode: every column of meta/episodes and of the
+# tables declared as `source.episode_tables` in the dataset file, plus `episode_uuid`, the value of
+# `episode_id`.
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: robot_camera_calibration
+runtime: robot_camera_calibration
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+params:
+  method: silhouette_fit
+  robot: yam_scene
+  intrinsics: episode_json
+  model_revision: replace-with-immutable-revision
+
+  # --- silhouette_fit: SAM 3.1, simple-easyhec and nvdiffrast checkouts ---
+  easyhec_root: /path/to/sources/simple-easyhec
+  nvdiffrast_root: /path/to/sources/nvdiffrast
+  sam3_root: /path/to/sources/sam3
+  sam3_checkpoint: /path/to/assets/sam3/sam3.1_multiplex.pt
+  sam3_python: /path/to/envs/sam3/bin/python
+  samples: 14                    # Silhouette frames sampled per episode; even and at least 6.
+  prompt: robot arm
+  threshold: 0.4                 # SAM mask threshold.
+  translation_bound: 0.25        # Largest accepted camera shift from the prior pose, in meters.
+  rotation_bound: 25.0           # Largest accepted rotation from the prior pose, in degrees.
+  search_generations: 50
+  iterations: 400
+  min_iou: 0.65
+  min_valid_iou: 0.8
+  auto_init_review_objective: 0.85   # Initializations above this objective are flagged for review.
+  enforce_quality: false          # true fails an episode whose fit misses the thresholds;
+                                  # false publishes the prior pose with the failure recorded.
+  pose_validation: report_only    # enforce rejects non-rigid pose matrices.
+  video_frames: -1                # Diagnostic overlay length; -1 disables the video.
+  publish_diagnostics: true       # Deliver per-episode diagnostics under robot_camera_calibration/runs.
+
+  # --- robot: yam_scene ---
+  # MuJoCo task scene and its mesh directory. A template resolves one scene per episode.
+  scene: /path/to/assets/scene.xml
+  mesh_dir: /path/to/assets/mesh_dir
+  state_columns:                  # Data columns holding the measured robot states.
+    left_joint: states.left_joint.position
+    right_joint: states.right_joint.position
+    left_gripper: states.left_gripper.position
+    right_gripper: states.right_gripper.position
+
+  # --- intrinsics: episode_json ---
+  # Per-episode JSON export holding `episode_uuid` and `calibration_topics`.
+  calibration_json: /path/to/calibrations/{episode_uuid}.json
+  # The export topic of every camera that may be calibrated.
+  calibration_topics:
+    observation.images.top_left_camera: /top-left-camera-info
+    observation.images.top_camera: /top-camera-info
+  # Episode column that identifies the source episode, for example a declared provenance table.
+  episode_id: episode_index
+
+  # Required values of the dataset's meta/info.json.
+  expect_info: {}
+
+  # --- intrinsics: scene_camera (replaces the three blocks above) ---
+  # scene: /path/to/scenes/{episode_id}.xml
+  # scene_camera: top
+  # calibration_json: ''
+
+  # --- robot: g1_urdf with intrinsics: episode_parameters ---
+  # parameters_root: /path/to/parameters
+  # parameters_format: directory       # directory | tar
+  # urdf: /path/to/assets/G1.urdf
+  # mesh_archive: /path/to/assets/arm_visuals.npz
+  # pad_sites: /path/to/assets/pad_sites.json
+  # source_episode_column: source.episode_id
+  # parameters_path: '{task}/source_parameters/episode_{source_episode_id}/parameters/camera'
+  # state_columns:
+  #   joint: observation.states.joint.position
+  #   head: observation.states.head.position
+  #   waist: observation.states.waist.position
+  #   end: observation.states.end.position
+  #   effector: observation.states.effector.position
+  # expect_info:
+  #   robot_type: the_robot_type_of_the_source
+  #   conversion:
+  #     coordinate_transform: none
+
+  # --- method: source_export (replaces every block above) ---
+  # parameters_manifest: /path/to/parameters/manifest.json
+  # parameters_manifest_sha256: replace-with-64-hex-checksum
+  # source_files: [meta/conversion.json]   # Dataset files whose checksums the manifest records.
+  # state_column: observation.state
+  # publish_diagnostics: false

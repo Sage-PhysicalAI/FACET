@@ -1,0 +1,40 @@
+# From abc-sim sidecar val/episode_000000/scene_assembled.xml.
+# Intrinsics: fovy=58, native 224x168; checked against all train/val scenes.
+# Static arm_bases are overridden by pinned per-episode mappings in run configs.
+video_key: observation.images.top
+world_pos:
+- 0.08600512
+- 0.0
+- 1.70432053
+world_quat:
+- 0.6830129
+- 0.18301197
+- -0.18301197
+- -0.6830129
+width: 224
+height: 168
+fx: 151.5400114427996
+fy: 151.5400114427996
+cx: 112.0
+cy: 84.0
+arm_bases:
+  left:
+    pos:
+    - 0.2525
+    - 0.31
+    - 0.75
+    quat:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  right:
+    pos:
+    - 0.2525
+    - -0.31
+    - 0.75
+    quat:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0

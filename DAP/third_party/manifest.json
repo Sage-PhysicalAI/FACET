@@ -1,0 +1,34 @@
+{
+  "repositories": [
+    {
+      "name": "Depth-Anything-3",
+      "path": "third_party/Depth-Anything-3",
+      "url": "https://github.com/ByteDance-Seed/Depth-Anything-3.git",
+      "commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "patch": "patches/Depth-Anything-3.patch",
+      "patch_sha256": "2b28ec219cfaf0a50c10427641900031226ac0374936999c94824fe4da5397a7"
+    },
+    {
+      "name": "sam3",
+      "path": "third_party/sam3",
+      "url": "https://github.com/facebookresearch/sam3.git",
+      "commit": "5dd401d1c5c1d5c3eedff06d41b77af824517619",
+      "patch": "patches/sam3.patch",
+      "patch_sha256": "63a6628192d6745032bedd852b9db318b00427d1149f29e433052164825aaed6"
+    },
+    {
+      "name": "simple-easyhec",
+      "path": "third_party/simple-easyhec",
+      "url": "https://github.com/StoneT2000/simple-easyhec.git",
+      "commit": "69d1665bd20d86f986a477d8a0b5d7275dd0b752"
+    },
+    {
+      "name": "nvdiffrast",
+      "path": "third_party/nvdiffrast",
+      "url": "https://github.com/NVlabs/nvdiffrast.git",
+      "commit": "729261dc64c4241ea36efda84fbf532cc8b425b8",
+      "patch": "patches/nvdiffrast.patch",
+      "patch_sha256": "89e5e70c859cad1e46dce2912dde066260ebd74b7884718a3398dce3570a2909"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+-r requirements.txt
+pytest>=8,<9
+numpy>=1.26,<3
+pyarrow>=18
+opencv-python-headless>=4.10,<5.1
+scipy>=1.11
+Pillow>=10
+pandas>=2
+av>=14
+mujoco>=3.2,<4
+filelock>=3
+boto3>=1.36,<2

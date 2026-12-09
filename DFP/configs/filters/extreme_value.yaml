@@ -1,0 +1,8 @@
+type: ExtremeValueFilter
+# Quantile statistics file produced by `dfp compute-quantiles`; point this at your own output location.
+statistics_uri: s3://your-bucket/dfp/statistics/<dataset>/v001/q1_q99.json
+# Copy statistics_sha256 printed by compute-quantiles; required, no implicit refresh.
+statistics_sha256: ''
+alpha: 0.1
+filter_nonfinite: true
+not_applicable_policy: filter

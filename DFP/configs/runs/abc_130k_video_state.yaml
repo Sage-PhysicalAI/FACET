@@ -1,0 +1,13 @@
+# Separate opt-in C2 run for the calibrated 224x224 top smoke recording.
+# For flowers use its dataset YAML AND a matching camera calibration.
+dataset: ../datasets/abc_130k_video_state_smoke.yaml
+output_root: ../../outputs/abc_130k_video_state
+partition: {num_shards: 1}
+executor: {kind: serial, workers: 1}
+pipeline:
+  - group: quality
+    stages:
+      video_state_consistency:
+        type: VideoStateConsistencyFilter
+        config: ../filters/video_state_consistency_abc_yam.yaml
+min_slice_frames: 1

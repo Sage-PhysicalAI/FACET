@@ -1,0 +1,18 @@
+type: InstructionConsistencyFilter
+video_keys: [observation.images.top]
+# One first frame per configured camera, in one request per model.
+# Names must be models your endpoint serves; with several models only
+# unanimous misaligned verdicts flag the episode.
+models: [your-model-name]
+image_size: 512
+# null: frame task_index -> meta/tasks; fallback to one meta/episodes.tasks text.
+# Multiple instructions are NOT silently reduced to the first one.
+instruction: null
+cache_dir: /tmp/dfp-media-cache
+cache_max_bytes: 21474836480
+request_timeout: 120.0
+max_concurrent_requests: 2
+min_request_interval: 1.0
+queue_timeout: 300.0
+report_only: true
+not_applicable_policy: keep

@@ -1,0 +1,73 @@
+# Dataset: where the source data lives, how its rows relate to video frames, and which nodes run on it.
+#
+# Copy this file and edit it for your dataset. Every path below is relative to this file
+# unless it is a URI. The node files referenced at the bottom live in configs/nodes/.
+schema_version: 1
+name: my_dataset                # Free label of the dataset.
+format: lerobot_v3              # Only LeRobot v3 layouts are supported.
+
+source:
+  # Root of the data and the directory or prefix to scan for datasets inside it.
+  root_uri: s3://your-bucket/datasets
+  scan_uri: s3://your-bucket/datasets/my_dataset
+  # Profile under `storage_profiles` in the environment file; omit for anonymous local access.
+  storage: source
+
+  # --------------------------------------------------------------------------------------------
+  # Optional adapters for datasets whose data rows do not correspond one to one to video
+  # frames. Leave both out when every data row is one video frame (the LeRobot default).
+
+  # Exact row-to-frame projection. Used by instance segmentation, DINOv2/CLIP and calibration to
+  # place per-frame results on the data rows. The adapter reads:
+  #   - the data Parquet shards, which carry `version` in their schema metadata key `sync_version`;
+  #   - a sidecar `<video>.parquet` next to every video, with one row per physical frame and the
+  #     schema metadata keys `version` and `output_identity` ({"etag": ..., "size": ...} of the video).
+  # A row is matched through the confirmed timestamp; when it has no confirmed match and at least
+  # one validity flag is false, the declared fallback candidate may be used.
+  # row_mapping:
+  #   version: my-row-mapping-v1
+  #   row:
+  #     timestamp: source_timestamp                  # data column: integer source time of the row
+  #     frame_index: source_frame_index              # data column: source frame number of the row
+  #     valid: [valid_frame, valid_video_frame]     # data columns: all true when the row is usable
+  #   sidecar:
+  #     timestamp: source_timestamp_ns               # sidecar column: source time of the frame
+  #     frame_index: video_frame_index               # sidecar column: ordinal inside the video
+  #     status: mapping_status                       # sidecar column: trust state of the entry
+  #     confirmed: confirmed_by_rule                 # status value that makes an entry trusted
+  #     fallback:                                   # optional: entries serving invalid rows only
+  #       status: accepted_error_prior_audit
+  #       frame_index: candidate_source_frame_index
+
+  # Tolerant clock matching. Used only by the keyframe node to publish labels on numeric frame
+  # indices. Every row is matched to the trusted sidecar frame with the smallest clock error, and
+  # the match is accepted when that error is below `tolerance_ns`.
+  # time_policy:
+  #   numeric_key: source_timestamp                # data column, or omit to rely on fallback_keys
+  #   video_key: source_timestamp_nanosecond       # sidecar column
+  #   unit: ns                                     # ns | s
+  #   tolerance_ns: 20000000
+  #   statuses: [confirmed_by_rule, confirmed_content]   # trusted sidecar mapping_status values
+  #   fallback_keys: [source_left_joint_timestamp]       # data columns used when numeric_key is absent
+  #   inclusive: false                             # true accepts an error equal to the tolerance
+
+  # Extra per-episode Parquet tables, sharded like meta/episodes with an `episode_index` column
+  # (for example source provenance). Their columns become fields of node path templates such as
+  # `calibration_json: .../{episode_uuid}.json`.
+  # episode_tables: [meta/provenance]
+
+selection:
+  # Episodes to annotate, e.g. [0, 1]. Omit the key for every episode; an empty list selects none.
+  # episodes: [0]
+  # `all` or a list of RGB feature keys, e.g. [observation.images.top].
+  cameras: all
+  # strict keeps the selected episodes; expand_to_full_video adds every episode that shares a
+  # selected video, so a published video never lacks episode metadata.
+  shard_policy: strict
+
+# One entry per node to run. `id` is a free Python identifier; `config` points to a node file.
+nodes:
+  - id: depth
+    config: nodes/depth.yaml
+  # - id: clip
+  #   config: nodes/clip.yaml

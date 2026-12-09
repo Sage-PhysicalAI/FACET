@@ -1,0 +1,22 @@
+name: HiFi-UMI-2K-v3_chunk-0001_part-0000
+root_uri: s3://your-bucket/public/real/HiFi-UMI-2K-v3/chunk-0001/part-0000
+duplicate_episode_policy: error
+# Same state as observation.state: right 10D, then left 10D. Use the
+# explicitly named leaves, whose feature names describe actual dimensions.
+# Poses are xyz in source metres + rotation matrix's first two rows.
+signals:
+  state_right_pose:
+    source_key: states.right_ee.position_rot6d
+    dim_names: [right.x, right.y, right.z, right.r00, right.r01, right.r02, right.r10, right.r11, right.r12]
+    roles: [ee_pos, ee_pos, ee_pos, ee_rot, ee_rot, ee_rot, ee_rot, ee_rot, ee_rot]
+  state_left_pose:
+    source_key: states.left_ee.position_rot6d
+    dim_names: [left.x, left.y, left.z, left.r00, left.r01, left.r02, left.r10, left.r11, left.r12]
+    roles: [ee_pos, ee_pos, ee_pos, ee_rot, ee_rot, ee_rot, ee_rot, ee_rot, ee_rot]
+  state_valid:
+    source_key: valid.state
+    dim_names: [state_valid]
+  frame_valid:
+    source_key: valid.frame
+    dim_names: [frame_valid]
+review_video_key: observation.images.head_main

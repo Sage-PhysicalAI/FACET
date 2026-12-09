@@ -1,0 +1,1 @@
+"""Frame-local TransNormal annotation."""

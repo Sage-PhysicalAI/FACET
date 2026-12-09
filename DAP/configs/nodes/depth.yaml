@@ -1,0 +1,13 @@
+# Depth Anything 3 metric depth, restored to the source resolution and quantized in HEVC.
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: depth
+runtime: depth
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+video_task_granularity: file
+params:
+  model_revision: replace-with-immutable-revision

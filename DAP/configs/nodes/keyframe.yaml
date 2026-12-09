@@ -1,0 +1,32 @@
+# Subtask segmentation and captions (native Flora: TempSeg segmenter plus Captioner).
+# The node needs at least two GPUs per worker: the first runs the segmenter, the others the captioner.
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: keyframe
+runtime: keyframe
+resources:
+  num_cpus: 8
+  num_gpus: 2
+max_workers: 1
+max_in_flight_per_worker: 3   # Episodes sharing one resident model pair.
+params:
+  # RGB feature key of the view the labels refer to.
+  primary_camera: observation.images.top
+  # Ordered roles main, left wrist, right wrist; the first must be primary_camera.
+  # Leave empty to annotate the primary view alone.
+  camera_keys: []
+  model_revision: replace-with-immutable-revision
+  # Pinned Flora assets.
+  flora_revision: replace-with-adapter-revision
+  flora_base_revision: replace-with-base-revision
+  flora_adapter_sha256: replace-with-adapter-checksum
+  flora_captioner_revision: replace-with-captioner-revision
+  flora_profile: yam          # TempSeg prompt profile of the Flora runtime.
+  flora_sample_stride: 8      # Source frames per model sample.
+  agent_timeout: 600          # Seconds a model stage may stay silent.
+  frame_count_source: spans   # spans: planned episode spans define the clip length.
+                               # container: the video container bounds it, allowing one missing frame.
+  # Datasets whose rows and frames differ declare source.time_policy in the dataset file.
+  tail_label_policy: unmatched # extend_last: with frame_count_source: container, extend the last
+                               # label over a single trailing row without video match.
+  require_complete_coverage: false   # true fails publication when any numeric row stays unlabeled.

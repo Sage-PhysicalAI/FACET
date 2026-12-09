@@ -1,0 +1,22 @@
+type: VideoQualityFilter
+video_keys: [observation.images.top]
+cache_dir: /tmp/dfp-media-cache
+cache_max_bytes: 21474836480
+analysis_width: 160
+# Optional pixel ROI [x0,y0,x1,y1] BEFORE downsampling, e.g. remove letterbox.
+crop: []
+time_tolerance_frames: 0.5
+black_mean: 5.0
+black_p99: 12.0
+static_pixel_delta: 0.5
+static_seconds: 5.0
+static_scope: boundaries # boundaries | all | off
+motion_signals:
+  - state_left_joint_position
+  - state_right_joint_position
+  - state_left_gripper_position
+  - state_right_gripper_position
+motion_epsilon: 0.001
+gripper_protection_seconds: 0.5
+report_only: true
+not_applicable_policy: filter

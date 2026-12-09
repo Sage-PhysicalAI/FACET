@@ -1,0 +1,4 @@
+# Optional CPU tests; not part of production model inference.
+-r requirements.txt
+pytest>=8,<9
+pandas>=2

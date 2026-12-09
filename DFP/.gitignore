@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+site/
+.venv/
+.vscode/
+docs/superpowers
+.worktrees/
+# 绝不入库：数据、输出、凭据
+/datasets/
+/outputs/
+worklists/
+*.parquet
+*.petreloss.conf
+.env

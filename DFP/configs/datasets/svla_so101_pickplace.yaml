@@ -1,0 +1,50 @@
+name: svla_so101_pickplace
+# Relative to the current directory; `python scripts/download_sample_dataset.py`
+# writes here by default. Point this at your own copy when it lives elsewhere.
+root_uri: datasets/svla_so101_pickplace
+duplicate_episode_policy: error
+
+# Dataset schema from meta/info.json: action and observation.state are both
+# six-dimensional joint-space signals with names
+# [shoulder_pan.pos, shoulder_lift.pos, elbow_flex.pos, wrist_flex.pos,
+# wrist_roll.pos, gripper.pos]. There are no xyz/rpy pose components, so no
+# orientation groups are configured.
+signals:
+  state:
+    source_key: observation.state
+    include_dims: null
+    scale: null
+    dim_names: null
+    roles: null
+    orientation: []
+  action:
+    source_key: action
+    include_dims: null
+    scale: null
+    dim_names: null
+    roles: null
+    orientation: []
+
+filter_overrides:
+  sudden_change:
+    inputs: [state, action]
+  motionless:
+    inputs: {score: [state], diagnostic: [action]}
+  trend_alignment:
+    comparisons:
+      - name: joint_abs
+        state_signal: state
+        action_signal: action
+        dims: [0, 1, 2, 3, 4, 5]
+        dim_map: null
+        action_semantics: absolute
+        action_timing: leads_state
+        delta_compare_mode: integrate
+        # Dimension 5 is inferred as the gripper role from its name.
+        mandatory_dims: [0, 1, 2, 3, 4]
+        optional_dims: [5]
+        skip_dims: []
+        gripper_dims: [5]
+        threshold: null
+        gripper_threshold: null
+        not_applicable_policy: null

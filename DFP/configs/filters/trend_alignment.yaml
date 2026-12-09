@@ -1,0 +1,19 @@
+type: TrendAlignmentFilter
+not_applicable_policy: filter
+# Policy when every mandatory dim skips as low_motion (state AND action both
+# static). null inherits the comparison's not_applicable_policy.
+low_motion_policy: null
+threshold: 0.65
+gripper_threshold: null
+max_lag: 10
+allow_negative_lag: 0
+lag_corr_tolerance: 0.0
+median_window: 5
+mean_window: 7
+min_length: 24
+min_overlap: 16
+min_da_points: 8
+eps_frac: 0.02
+max_bad_dims: 0
+min_motion_range: 0.01
+min_motion_diff_scale: 0.0

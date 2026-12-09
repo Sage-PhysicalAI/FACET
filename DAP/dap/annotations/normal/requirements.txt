@@ -1,0 +1,29 @@
+# Production normal runtime for Linux x86_64 / CPython 3.10.
+#
+# This file declares the model environment's pinned pip dependencies.
+# CUDA drivers, ffmpeg/libx264 and model weights
+# remain host/runtime assets and are not installed by pip.
+
+--extra-index-url https://download.pytorch.org/whl/cu124
+
+torch==2.5.1+cu124
+torchvision==0.20.1+cu124
+PyYAML==6.0.3
+accelerate==0.34.2
+diffusers==0.38.0
+einops==0.8.2
+flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.5cxx11abiFALSE-cp310-cp310-linux_x86_64.whl#sha256=b267f80a08e516292cdd748056a2178a45b8abedf7fca123292eb17c21c8c87c
+huggingface-hub==0.36.2
+loguru==0.7.3
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+peft==0.20.0
+Pillow==12.3.0
+protobuf==7.36.1
+safetensors==0.8.0
+scipy==1.15.3
+sentencepiece==0.2.2
+tokenizers==0.22.2
+tqdm==4.70.0
+transformers==4.57.6
+triton==3.1.0

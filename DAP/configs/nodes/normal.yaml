@@ -1,0 +1,22 @@
+# Surface normals as RGB videos (TransNormal-2 on a FLUX.2 base model).
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: normal
+runtime: normal
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+video_task_granularity: file
+params:
+  # Local FLUX.2 base checkpoint directory and the TransNormal-2 task checkpoint directory.
+  base_model: /path/to/assets/normal/base_model
+  weights_dir: /path/to/assets/normal/weights_dir
+  model_revision: replace-with-immutable-revision
+  dtype: bf16               # bf16 | fp32 model precision.
+  processing_res: 0         # 0 keeps the native resolution; otherwise an internal multiple of 16.
+  focal: 600.0              # Focal length in pixels assumed when the camera reports no intrinsics.
+  keyframe_interval: 16     # GOP length of the H.264 output, 1 to 30.
+  batch_size: 1
+  seed: 0

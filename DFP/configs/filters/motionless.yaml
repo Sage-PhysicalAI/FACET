@@ -1,0 +1,31 @@
+# full_episode: trim the head and tail, then remove every static span of at least
+# min_static_seconds inside what is left. head_tail: the head and tail only.
+type: MotionlessTrimFilter
+not_applicable_policy: keep
+scope: full_episode
+score_mode: relative_quantile
+static_abs_floor: 1.0e-8
+abs_floor: 1.0e-6
+frac: 0.15
+floor: 0.03
+ceiling: 0.30
+min_range: 0.12
+min_high: 0.20
+min_active_run: 3
+pre_roll: 2
+post_roll: 2
+min_trim_frames: 8
+min_kept_frames: 33
+drop_all_static: false
+drop_too_short_after_trim: false
+min_static_seconds: 2.0
+boundary_keep_seconds: 0.1
+physical_window_seconds: 0.4
+# The physical_* tolerances use the unit of the scored signal: radians for joints
+# and rotations, metres for positions, and the gripper signal's own unit for the
+# gripper. 0.008726646259971648 rad is 0.5 degrees; 0.01 is 1% of an opening
+# normalised to [0, 1], but 1 cm for a width recorded in metres.
+physical_joint_rad: 0.008726646259971648
+physical_position_m: 0.002
+physical_rotation_rad: 0.008726646259971648
+physical_gripper: 0.01

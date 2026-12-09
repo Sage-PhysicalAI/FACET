@@ -1,0 +1,4 @@
+# 使用 gitleaks 默认规则集；本文件存在即启用 CI/pre-commit 扫描入口。
+title = "data_filter_pipeline gitleaks config"
+[extend]
+useDefault = true

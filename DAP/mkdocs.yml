@@ -1,0 +1,142 @@
+# Documentation site configuration (MkDocs + Material + mkdocs-static-i18n).
+#
+#   python -m pip install -r requirements-docs.txt
+#   python -m mkdocs serve     # live preview, by default at http://127.0.0.1:8000
+#   python -m mkdocs build     # writes the static site to site/
+#
+# English pages are the files without a language suffix; Chinese pages carry the
+# ".zh.md" suffix and are served under /zh/. The header's language menu switches
+# between the two versions of the current page. Heading ids follow GitHub's rule
+# (scripts/mkdocs_hooks.py), so anchors valid in the repository also work here.
+# See docs/development.md.
+
+site_name: DAP Documentation
+site_description: Data Annotation Pipeline user guide
+
+theme:
+  name: material
+  language: en
+  features:
+    - content.action.edit
+    - content.action.view
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+# DAP lives in the DAP/ directory of the monorepo: edit links and the links to
+# source files and configuration templates in the node pages point there.
+repo_url: https://github.com/Sage-PhysicalAI/FACET
+edit_uri: edit/main/DAP/docs/
+
+nav:
+  - Home: README.md
+  - Get started:
+      - Quick start: getting_started.md
+      - Installation: installation.md
+      - Tutorial: tutorial.md
+  - Concepts:
+      - Architecture: architecture.md
+      - Pipelines: pipelines.md
+      - Nodes:
+          # Generated from dap/annotations/<node>/README*.md by scripts/mkdocs_hooks.py.
+          - pipelines/optical_flow.md
+          - pipelines/depth.md
+          - pipelines/normal.md
+          - pipelines/edge.md
+          - pipelines/dinov2.md
+          - pipelines/clip.md
+          - pipelines/instance_segmentation.md
+          - pipelines/keyframe.md
+          - pipelines/robot_camera_calibration.md
+  - Reference:
+      - Configuration: configuration.md
+      - CLI: cli.md
+      - Output contracts: output_contracts.md
+      - Reading outputs: reading_outputs.md
+      - Environments and dependencies: runtime_dependencies.md
+  - Operations:
+      - Deployment: deployment.md
+      - Operations manual: operations.md
+      - Troubleshooting: troubleshooting.md
+  - Contribute:
+      - Development: development.md
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          site_name: DAP 文档
+          site_description: Data Annotation Pipeline 用户文档
+          nav_translations:
+            Home: 首页
+            Get started: 入门
+            Quick start: 快速开始
+            Installation: 安装指南
+            Tutorial: 端到端教程
+            Concepts: 概念
+            Architecture: 系统设计
+            Pipelines: 管线一览
+            Nodes: 节点
+            Reference: 参考
+            Configuration: 配置参考
+            CLI: 命令行参考
+            Output contracts: 输出契约
+            Reading outputs: 读取结果
+            Environments and dependencies: 环境与依赖
+            Operations: 运维
+            Deployment: 部署指南
+            Operations manual: 运维手册
+            Troubleshooting: 常见问题与排错
+            Contribute: 参与
+            Development: 开发指南
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+
+extra:
+  repo_path: DAP
+  alternate:
+    - name: English
+      link: /
+      lang: en
+    - name: 简体中文
+      link: /zh/
+      lang: zh

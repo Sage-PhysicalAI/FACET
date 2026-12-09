@@ -1,0 +1,23 @@
+Bundled fonts
+=============
+
+Self-hosted Latin subsets ship with the docs so the site needs no external
+font CDN (keeps the offline-first / self-host story intact).
+
+Space Grotesk  - space-grotesk-{500,600,700}.woff2
+    Role:    Latin display (hero, headings)
+    License: SIL Open Font License 1.1
+    (c) 2020 Florian Karsten
+    https://github.com/floriankarsten/space-grotesk
+
+JetBrains Mono - jetbrains-mono-{400,500,700}.woff2
+    Role:    Mono data / CLI layer (eyebrow, metric numbers, code)
+    License: SIL Open Font License 1.1
+    (c) 2020 JetBrains s.r.o.
+    https://github.com/JetBrains/JetBrainsMono
+
+Both families are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). The woff2 files are Latin subsets from the
+Fontsource distribution. The OFL permits bundling and redistribution; if you
+vendor these for distribution, keep the full OFL.txt from each upstream
+project alongside the font files.

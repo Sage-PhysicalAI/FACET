@@ -1,0 +1,7 @@
+type: SuddenChangeFilter
+not_applicable_policy: keep
+multiplier: 1.0
+scale_residual: 6.0
+scale_accel: 6.0
+scale_jerk: 6.0
+min_episode_len: 8

@@ -1,0 +1,24 @@
+type: HumanMotionTrimFilter
+not_applicable_policy: keep
+inputs:
+  right_pose: state_right_pose
+  left_pose: state_left_pose
+  validity:
+  - state_valid
+  - frame_valid
+max_trim_seconds: 6.0
+vertical_axis: 2
+smoothing_seconds: 0.12
+lag_seconds: 0.2
+window_seconds: 0.4
+step_seconds: 0.04
+min_motion_seconds: 0.8
+max_gap_seconds: 0.2
+min_common_speed: 0.05
+min_direction_cosine: 0.8
+min_horizontal_fraction: 0.8
+max_distance_span: 0.04
+max_vertical_span: 0.06
+max_relative_rotation_deg: 10.0
+min_trim_seconds: 0.6
+min_kept_frames: 33

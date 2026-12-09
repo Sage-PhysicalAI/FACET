@@ -1,0 +1,64 @@
+type: FKConsistencyFilter
+not_applicable_policy: filter
+model_path: ../../assets/robots/yam/yam_fk.xml
+model_format: mjcf
+# Pinned so `aggregate` can re-resolve a finished run's identity on a host that
+# no longer holds the asset, and so an edited model fails loudly.
+model_sha256: 8b351185be95b11193a4d65682faf99795d62c09350e3424aa82ba9c5251e245
+
+frame_stride: 3
+max_samples: 64
+min_valid_samples: 1
+# Every sampled frame must stay within threshold, not just the median one, so a
+# retained segment is qualified sampled-frame by sampled-frame. The values carry
+# over from the median criterion; after the first full run, retune them against
+# the per_stage.fk_consistency filter rate in summary.json and the trans_l2_max
+# / rot_deg_max distribution in episodes.jsonl.
+threshold_statistic: max
+trans_threshold: 0.02
+rot_deg_threshold: 5.0
+# One valid sample is accepted as evidence (min_valid_samples: 1), so dropping a
+# whole episode over a single unusable frame would discard episodes whose every
+# other sampled frame agrees with FK. Frames that carry no usable pose are
+# skipped instead; episodes with no evidence at all still fall to
+# not_applicable_policy.
+filter_on_invalid_samples: false
+
+arms:
+  - name: left
+    joint_signal: state_left_joint_position
+    ee_signal: state_left_ee_pose
+    joint_dims: [0, 1, 2, 3, 4, 5]
+    model_joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+    joint_order: null
+    joint_signs: null
+    ee_link: grasp_site
+    ee_target_type: site
+    base_link: arm
+    base_target_type: body
+    logged_frame: base
+    position_dims: [0, 1, 2]
+    rotation_dims: [3, 4, 5]
+    tcp_offset_fk: null
+    ee_rotation_offset: null
+    trans_threshold: null
+    rot_deg_threshold: null
+
+  - name: right
+    joint_signal: state_right_joint_position
+    ee_signal: state_right_ee_pose
+    joint_dims: [0, 1, 2, 3, 4, 5]
+    model_joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+    joint_order: null
+    joint_signs: null
+    ee_link: grasp_site
+    ee_target_type: site
+    base_link: arm
+    base_target_type: body
+    logged_frame: base
+    position_dims: [0, 1, 2]
+    rotation_dims: [3, 4, 5]
+    tcp_offset_fk: null
+    ee_rotation_offset: null
+    trans_threshold: null
+    rot_deg_threshold: null

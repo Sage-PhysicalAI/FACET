@@ -1,0 +1,88 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Runtime outputs and scratch space
+outputs/
+!dap/outputs/
+scratch/
+tmp/
+logs/
+*.log
+
+# Model assets and licensed files
+weights/
+checkpoints/
+_DATA/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.pkl
+
+# Datasets and media inputs
+/data/
+/datasets/
+/dataset/
+*.parquet
+*.arrow
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.vrs
+*.npy
+*.npz
+
+# Download/cache artifacts
+/build/
+/dist/
+.cache/
+*.incomplete
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+wandb/
+
+# Small reviewed visualization examples are part of the pipeline documentation.
+!dap/annotations/depth/visual/example/*.mp4
+!dap/annotations/instance_segmentation/visual/example/*.mp4
+!dap/annotations/robot_camera_calibration/visual/example/*.mp4
+
+# Shared model cache and download fragments / locks
+/ckpt/
+*.part
+*.lock
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+/keyframe_runs/
+.claude/
+.aws/
+.ssh/
+
+# Generated documentation site and node pages copied from the pipeline packages
+site/
+docs/pipelines/

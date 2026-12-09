@@ -1,0 +1,326 @@
+assets:
+- name: da3/config.json
+  pipelines: &id001
+  - depth
+  target: ckpt/da3/config.json
+  url: https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE/resolve/b2359bdf726fb44ef62acca04d629dcf158053e7/config.json
+  required: true
+  sha256: 09adf89474017e717bc05aa86fd3a378708ba8914b036d61874eced328069468
+  size_bytes: 3113
+- name: da3/model.safetensors
+  pipelines: *id001
+  target: ckpt/da3/model.safetensors
+  url: https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE/resolve/b2359bdf726fb44ef62acca04d629dcf158053e7/model.safetensors
+  required: true
+  sha256: 8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c
+  size_bytes: 6759558100
+- name: facebook_sam3.1/sam3.1_multiplex.pt
+  pipelines:
+  - instance_segmentation
+  - robot_camera_calibration
+  target: ckpt/facebook_sam3.1/sam3.1_multiplex.pt
+  url: https://huggingface.co/facebook/sam3.1/resolve/daa63191845a41281374e725f4c9e51c7a824460/sam3.1_multiplex.pt
+  required: true
+  sha256: 0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6
+  size_bytes: 3502755717
+- name: Qwen3-VL-8B-Instruct/chat_template.json
+  pipelines: &id002
+  - instance_segmentation
+  target: ckpt/Qwen3-VL-8B-Instruct/chat_template.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/chat_template.json
+  required: true
+  sha256: 5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce
+  size_bytes: 5499
+- name: Qwen3-VL-8B-Instruct/config.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/config.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/config.json
+  required: true
+  sha256: 5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661
+  size_bytes: 1474
+- name: Qwen3-VL-8B-Instruct/generation_config.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/generation_config.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/generation_config.json
+  required: true
+  sha256: 8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44
+  size_bytes: 269
+- name: Qwen3-VL-8B-Instruct/merges.txt
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/merges.txt
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/merges.txt
+  required: true
+  sha256: 599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3
+  size_bytes: 1671839
+- name: Qwen3-VL-8B-Instruct/model-00001-of-00004.safetensors
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/model-00001-of-00004.safetensors
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/model-00001-of-00004.safetensors
+  required: true
+  sha256: d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa
+  size_bytes: 4902275944
+- name: Qwen3-VL-8B-Instruct/model-00002-of-00004.safetensors
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/model-00002-of-00004.safetensors
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/model-00002-of-00004.safetensors
+  required: true
+  sha256: 8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5
+  size_bytes: 4915962496
+- name: Qwen3-VL-8B-Instruct/model-00003-of-00004.safetensors
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/model-00003-of-00004.safetensors
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/model-00003-of-00004.safetensors
+  required: true
+  sha256: 83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192
+  size_bytes: 4999831048
+- name: Qwen3-VL-8B-Instruct/model-00004-of-00004.safetensors
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/model-00004-of-00004.safetensors
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/model-00004-of-00004.safetensors
+  required: true
+  sha256: 0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5
+  size_bytes: 2716270024
+- name: Qwen3-VL-8B-Instruct/model.safetensors.index.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/model.safetensors.index.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/model.safetensors.index.json
+  required: true
+  sha256: 520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070
+  size_bytes: 67759
+- name: Qwen3-VL-8B-Instruct/preprocessor_config.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/preprocessor_config.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/preprocessor_config.json
+  required: true
+  sha256: 27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516
+  size_bytes: 390
+- name: Qwen3-VL-8B-Instruct/tokenizer.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/tokenizer.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/tokenizer.json
+  required: true
+  sha256: a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7
+  size_bytes: 7032403
+- name: Qwen3-VL-8B-Instruct/tokenizer_config.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/tokenizer_config.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/tokenizer_config.json
+  required: true
+  sha256: c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399
+  size_bytes: 10868
+- name: Qwen3-VL-8B-Instruct/video_preprocessor_config.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/video_preprocessor_config.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/video_preprocessor_config.json
+  required: true
+  sha256: 7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13
+  size_bytes: 385
+- name: Qwen3-VL-8B-Instruct/vocab.json
+  pipelines: *id002
+  target: ckpt/Qwen3-VL-8B-Instruct/vocab.json
+  url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/resolve/main/vocab.json
+  required: true
+  sha256: ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
+  size_bytes: 2776833
+manual_assets:
+- name: assets/abc_yam/yam_put_bottles_scene.xml
+  target: assets/abc_yam/yam_put_bottles_scene.xml
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: ab33480aff2ff0581233c6e499bae93b97cace59dcac3ed7dfd4321102b9f2a9
+  size_bytes: 33969
+- name: assets/abc_yam/i2rt_yam/scene.xml
+  target: assets/abc_yam/i2rt_yam/scene.xml
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 13a63e8834033936d8e4b0b3f7bd1d6ed55515672836e88b6a4dcf7406d2bf74
+  size_bytes: 895
+- name: assets/abc_yam/i2rt_yam/yam.xml
+  target: assets/abc_yam/i2rt_yam/yam.xml
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: a797c4c27d1c074eb24b04d9cf13cef9a66589f135ebf35bb22f2be3b86f7d28
+  size_bytes: 12556
+- name: assets/abc_yam/i2rt_yam/assets/model2__11.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__11.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: af220d2a51e8444392aef36e2fe4a6f69aed22bc292a7f38e54da3b4f5253434
+  size_bytes: 248584
+- name: assets/abc_yam/i2rt_yam/assets/model2__13.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__13.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 32b62f14f00ea82bfc79b935f7dac32c7cb276a3abc0aae8362cbba3fb1326de
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/base_visual_gate.stl
+  target: assets/abc_yam/i2rt_yam/assets/base_visual_gate.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 7455ecaa1a22959ccb01fc5d0ef2f4c7de04a46648611be716c4d45c9b9259bf
+  size_bytes: 9126284
+- name: assets/abc_yam/i2rt_yam/assets/model2__4.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__4.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 33c0e7ef538e2c4473efa9c4ef2a8441b6094b65090b4dec71abe82001d974df
+  size_bytes: 80684
+- name: assets/abc_yam/i2rt_yam/assets/model2__6.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__6.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 888b5919d10dbfb59b964c3cafc2ddbdac3b5426e20dd13bcaf4baedd5ee15c9
+  size_bytes: 86284
+- name: assets/abc_yam/i2rt_yam/assets/model2__9.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__9.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 74969d09b8b7f75cc984c5c7e5526d2941c6724f48b3efa1fa8730cc7820f4f5
+  size_bytes: 52084
+- name: assets/abc_yam/i2rt_yam/assets/model2__15.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__15.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: ca8788184d54f30c18482cb9b48dffb010a93dbc029054b6cc515083a740d324
+  size_bytes: 183684
+- name: assets/abc_yam/i2rt_yam/assets/model2__17.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__17.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 6513dbd192d2bf3a4f7016231f1ba5eca93916c9ebfdc334e9b435ca1d302ff6
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__2.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__2.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 30dab41f14bae95d737abca3c934eb5d570ab107dff0b40952fbdfb9d07eab79
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__10.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__10.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: b879cc07f547b7a2ac52e428dd206e80a0d4b0e805cb56b9a8230df04a690923
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__12.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__12.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: e79614869bd2283f70fafa150ce748d5b6c03377a651448c6fe9893a22f6d1de
+  size_bytes: 68084
+- name: assets/abc_yam/i2rt_yam/assets/model2.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 5ac61c0313ed00c38655e41681af1b8b307cf8d5ef57209a75f215cea02df754
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__5.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__5.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 09f08e7dead2d6363618471adadb1b94af39e8056676670f3fd21ec06c197b20
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__7.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__7.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 2d64b18f1e70b0460eb53335d340b7c879976a3093ec67b07bcb7245e371a91d
+  size_bytes: 52084
+- name: assets/abc_yam/i2rt_yam/assets/model2__8.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__8.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: db3708da6b14daf3fc9a1909a8325b68f65ff69146cdd20b69a9ddc4ce51f50d
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__14.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__14.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 72d2178789dd5e0358c2caf9dad90b8881e505f4c52a8d6d18c71b5e93e8c84b
+  size_bytes: 524284
+- name: assets/abc_yam/i2rt_yam/assets/model2__16.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__16.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 18bb99691eed524393e8f3a0ff29e79d97ab75689bc92144bbdfafa2cc79d37b
+  size_bytes: 183684
+- name: assets/abc_yam/i2rt_yam/assets/d405.stl
+  target: assets/abc_yam/i2rt_yam/assets/d405.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 8a9a84dd9c9a67687e5ad0b37a7ed334dbfea6b0f995fef28524cc8da5f21ed2
+  size_bytes: 1242284
+- name: assets/abc_yam/i2rt_yam/assets/model2__3.stl
+  target: assets/abc_yam/i2rt_yam/assets/model2__3.stl
+  pipelines:
+  - robot_camera_calibration
+  required: true
+  instructions: Copy the matching ABC YAM XML and meshes from the validated robot
+    asset bundle, preserving relative paths.
+  sha256: 9fd96f5ad387fe7dd96eaa65e386637800e2f5637b6167fbad4ecb37d8598f47
+  size_bytes: 80684
+checksum_provenance: SHA256 computed from the locally validated checkpoint files on
+  2026-09-18.
+  Mutable URLs are always constrained by these hashes.

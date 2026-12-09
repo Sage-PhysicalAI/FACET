@@ -1,0 +1,11 @@
+name: keyframe
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+dependencies:
+  - python=3.12
+  - ffmpeg
+  - pip
+  - pip:
+      - -r requirements-flora.txt

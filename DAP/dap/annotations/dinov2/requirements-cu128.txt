@@ -1,0 +1,5 @@
+# Exact GPU stack used by the validated datannotation environment.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.0+cu128
+torchvision==0.22.0+cu128
+-r requirements.txt

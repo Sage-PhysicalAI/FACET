@@ -1,0 +1,22 @@
+dataset: ../datasets/abc_130k_v3_smoke.yaml
+output_root: outputs
+
+partition: {num_shards: 1}
+executor: {kind: serial, workers: 1}
+
+pipeline:
+  - group: trim
+    stages:
+      motionless:
+        type: MotionlessTrimFilter
+        config: ../filters/motionless.yaml
+  - group: quality
+    stages:
+      sudden_change:
+        type: SuddenChangeFilter
+        config: ../filters/sudden_change.yaml
+      trend_alignment:
+        type: TrendAlignmentFilter
+        config: ../filters/trend_alignment.yaml
+
+min_slice_frames: 1

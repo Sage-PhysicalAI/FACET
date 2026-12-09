@@ -1,0 +1,38 @@
+# Instance segmentation and tracking (SAM 3.1 prompted by a Qwen3-VL object inventory).
+# See optical_flow.yaml for the common keys.
+schema_version: 1
+type: instance_segmentation
+runtime: instance_segmentation
+resources:
+  num_cpus: 4
+  num_gpus: 1
+max_workers: 8
+max_in_flight_per_worker: 1
+params:
+  model_revision: replace-with-immutable-revision
+  # episode_camera: each episode and camera is an independent task.
+  # episode: one task takes a joint inventory over all cameras, then runs each camera.
+  task_granularity: episode_camera
+  reid: true                # Also publish episode-local re-identification (instance_segmentation_reid).
+  jpeg_quality: 95          # Quality of the frames encoded for the models.
+  # Domain-specific inventory prompt. Omit to use the built-in prompt. The text becomes
+  # part of the node signature, so editing it never reuses older results.
+  # inventory_prompt: |
+  #   List every physical object category that is visible and could be manipulated. ...
+  VLM_MAX_OBJECTS: 10       # Inventory category limit, 1 to 14.
+  VLM_NUM_FRAMES: 12        # Frames sampled for the inventory.
+  VLM_IMAGE_MAX_SIDE: 1024
+  VLM_MAX_NEW_TOKENS: 256
+  SAM31_NEW_DET_THRESH: 0.65   # Detection confidence of a new track, 0 to 1.
+  SAM3_MIN_AREA: 350           # Minimum mask area in source pixels.
+  SAM31_MAX_INSTANCES_PER_PROMPT: 6
+  SAM31_MULTIPLEX_COUNT: 16
+  SAM31_GROUNDING_BATCH_SIZE: 2
+  SAM31_CHUNK_LENGTH: 512      # Tracking window in frames.
+  SAM31_CHUNK_OVERLAP: 64
+  SAM31_SEED_SEARCH_FRAMES: 12
+  SAM31_SEED_SEARCH_STRIDE: 2
+  SAM31_OUTPUT_PROB_THRESH: 0.5
+  TRACK_MIN_DURATION_SEC: 0.25
+  SHORT_TRACK_SCORE: 0.75
+  SHORT_TRACK_MEDIAN_AREA: 350
